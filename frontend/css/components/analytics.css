@@ -109,3 +109,131 @@
 .composer__input-wrap--knowledge-search .chat-usage {
   right: 90px;
 }
+
+.chat-usage__chart {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: conic-gradient(currentColor var(--context-progress, 0%), transparent 0);
+}
+
+.analytics-date-field {
+  position: relative;
+  min-width: 0;
+}
+
+.analytics-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.analytics-date::before {
+  content: "";
+  flex: 0 0 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239ca9bb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.analytics-calendar {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: var(--z-tooltip);
+  width: min(300px, 85vw);
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.analytics-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.analytics-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+
+.analytics-calendar__grid span {
+  padding: 8px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.analytics-calendar button {
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.analytics-calendar__header button,
+.analytics-calendar__grid button {
+  min-height: 34px;
+}
+
+.analytics-calendar button:hover,
+.analytics-calendar button:focus-visible {
+  background: var(--border-strong);
+}
+
+.analytics-calendar__grid button.is-selected {
+  color: white;
+  background: var(--accent-purple);
+}
+
+.analytics-calendar__clear {
+  display: block;
+  margin: 12px auto 0;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.analytics-breakdowns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.analytics-breakdown {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.analytics-breakdown h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.analytics-breakdown__empty {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.analytics-breakdown:has(.analytics-table-wrap) {
+  grid-column: 1 / -1;
+}
