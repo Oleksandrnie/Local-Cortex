@@ -128,7 +128,7 @@ Registry читает `plugins/*/plugin.json` как данные. Код из `
 | Profile RAG sources | `data/rag_sources/profile_<id>_<slug>/` | ignored |
 | Chat image attachments | `data/chat_attachments/profile-<id>/` | ignored |
 | TTS data | `data/tts/` | ignoreds |
-| Logs | `logs/` | ignored |
+| Logs | `.temporary/logs/` | ignored |
 
 SQLite содержит profiles, sessions, messages, chat attachment metadata, transcripts, model settings, pipeline runs, summary memory и RAG documents/chunks/embeddings. Database reset удаляет profile-owned DB data, attachment files и profile RAG folders, но не локальные модели.
 

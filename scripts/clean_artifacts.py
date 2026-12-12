@@ -41,7 +41,7 @@ def main() -> int:
     # Validate all candidates before deleting anything. Never follow links outside the repo.
     try:
         if args.apply:
-            removed = clean_artifacts()
+            removed = clean_artifacts(ROOT)
             for name in removed:
                 print(f"Removing {name}")
             return 0

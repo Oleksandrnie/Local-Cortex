@@ -205,3 +205,6 @@ tmp_logs/**
 /data/
 /logs/
 /node_modules/
+
+# Legacy local task artifacts
+/temporary/

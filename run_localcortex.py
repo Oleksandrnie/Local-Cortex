@@ -28,7 +28,7 @@ REQUIREMENTS = ROOT / "pyproject.toml"
 DEPS_MARKER = VENV_DIR / ".deps_installed"
 OLLAMA_DEFAULT_BASE_URL = "http://127.0.0.1:11434"
 OLLAMA_HEALTH_URL = f"{OLLAMA_DEFAULT_BASE_URL}/v1/models"
-OLLAMA_LOG_FILE = ROOT / "logs" / "ollama.log"
+OLLAMA_LOG_FILE = ROOT / ".temporary" / "logs" / "ollama.log"
 ENV_FILE = ROOT / ".env"
 MODELS_BASE = ROOT / "models"
 MIN_PYTHON = (3, 12)
@@ -114,7 +114,7 @@ ENV_VARS = read_env(ENV_FILE)
 for key, value in ENV_VARS.items():
     os.environ.setdefault(key, value)
 
-_log_root = Path(os.getenv("LOCALCORTEX_LOG_DIR") or "logs").expanduser()
+_log_root = Path(os.getenv("LOCALCORTEX_LOG_DIR") or ".temporary/logs").expanduser()
 if not _log_root.is_absolute():
     _log_root = ROOT / _log_root
 OLLAMA_LOG_FILE = _log_root.resolve() / "ollama.log"
