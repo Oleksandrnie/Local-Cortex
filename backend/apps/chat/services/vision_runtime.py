@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.services.token_usage import attributed
+
 import base64
 import copy
 import threading
@@ -241,6 +243,7 @@ def build_multimodal_messages(
     return copied_messages
 
 
+@attributed("vision")
 def chat_completion(
     model_name: str,
     messages: list[dict[str, Any]],
@@ -262,6 +265,7 @@ def chat_completion(
         )
 
 
+@attributed("vision")
 def chat_completion_result(
     model_name: str,
     messages: list[dict[str, Any]],
@@ -283,6 +287,7 @@ def chat_completion_result(
         )
 
 
+@attributed("vision")
 def chat_completion_stream(
     model_name: str,
     messages: list[dict[str, Any]],
@@ -304,6 +309,7 @@ def chat_completion_stream(
         )
 
 
+@attributed("vision")
 def chat_completion_stream_events(
     model_name: str,
     messages: list[dict[str, Any]],

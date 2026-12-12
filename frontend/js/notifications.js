@@ -109,7 +109,7 @@ function resolveConfirmDialog(approved = false) {
     window.setTimeout(() => returnFocus.focus(), 0);
   }
   if (typeof resolver === "function") {
-    resolver(Boolean(approved));
+    resolver(approved);
   }
   return Boolean(approved);
 }
@@ -120,6 +120,9 @@ function openConfirmDialog({
   message = "Подтвердите действие.",
   confirmLabel = "Продолжить",
   cancelLabel = "Отмена",
+  secondaryLabel = null,
+  secondaryValue = false,
+  dismissValue = false,
   returnFocus = null,
 } = {}) {
   if (
@@ -143,12 +146,22 @@ function openConfirmDialog({
   if (els.confirmDismissButton) {
     els.confirmDismissButton.textContent = cancelLabel;
   }
+  if (els.confirmSecondaryButton) {
+    els.confirmSecondaryButton.hidden = !secondaryLabel;
+    els.confirmSecondaryButton.textContent = secondaryLabel || "Нет";
+  }
   els.confirmApproveButton.textContent = confirmLabel;
   els.confirmBackdrop.hidden = false;
   syncMobileScrollLock();
 
   return new Promise((resolve) => {
     state.confirmResolver = resolve;
+    if (els.confirmSecondaryButton) {
+      els.confirmSecondaryButton.onclick = () => resolveConfirmDialog(secondaryValue);
+    }
+    if (els.confirmDismissButton) {
+      els.confirmDismissButton.onclick = () => resolveConfirmDialog(dismissValue);
+    }
     window.setTimeout(() => els.confirmApproveButton?.focus(), 0);
   });
 }

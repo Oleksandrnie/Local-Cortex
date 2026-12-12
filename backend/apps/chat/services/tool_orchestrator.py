@@ -11,6 +11,7 @@ from fastapi import HTTPException
 
 from backend.apps.chat.prompt_policy import data_envelope
 from backend.apps.chat.services import ollama_runtime
+from backend.services.token_usage import attributed
 
 MAX_ROUNDS = 4
 MAX_CALLS = 8
@@ -164,6 +165,7 @@ def _mail_result_text(raw_result: Any) -> str:
     return "\n\n".join(parts)
 
 
+@attributed("mcp_tools")
 def complete_with_tools(
     *,
     profile_id: int,

@@ -6,6 +6,7 @@ import sys
 import tempfile
 import threading
 import time
+import shutil
 from pathlib import Path
 
 from fastapi import APIRouter, Header, HTTPException
@@ -14,10 +15,12 @@ from backend.apps.chat import tasks as chat_tasks
 from backend.storage import db
 from backend.schemas import DatabaseCleanupRequest, DatabaseResetRequest
 from backend.security import ADMIN_TOKEN_HEADER, require_admin_token
+from scripts.clean_artifacts import clean_artifacts
 from backend.apps.asr import tasks as transcribe_tasks
 from backend.apps.tts import service as tts_service
 from backend.apps.rag import service as rag_service
 from backend.apps.chat.services import attachment_storage
+from backend.core import config
 from backend.core.networking import detect_private_lan_ipv4
 
 router = APIRouter()
@@ -147,7 +150,12 @@ def cleanup_database(
     admin_token: str | None = Header(default=None, alias=ADMIN_TOKEN_HEADER),
 ):
     require_admin_token(req.admin_token or admin_token)
-    return db.cleanup_database_garbage(vacuum=req.vacuum)
+    database_result = db.cleanup_database_garbage(vacuum=req.vacuum)
+    try:
+        artifacts = clean_artifacts()
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    return {**database_result, "cleaned_artifacts": artifacts}
 
 
 @router.post("/database/reset")
@@ -175,6 +183,69 @@ def reset_database(
             rag_service.delete_profile_source_dir(int(profile_id))
 
     attachment_storage.delete_all_attachments()
+    _clear_runtime_artifact_dirs()
+    _clear_tts_data()
+    try:
+        clean_artifacts()
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
     result = db.reset_database(vacuum=req.vacuum)
     rag_service.ensure_profile_source_dir(int(result["default_profile_id"]))
+    if req.delete_models:
+        _delete_downloaded_models()
     return result
+
+
+def _clear_directory_contents(path: Path, *, preserve_gitkeep: bool = False) -> None:
+    path = path.expanduser()
+    if path.is_symlink():
+        raise HTTPException(status_code=500, detail=f"Refusing symlinked cleanup path: {path.name}")
+    path = path.resolve()
+    if path == Path(path.anchor) or not path.exists():
+        return
+    if path.is_symlink() or not path.is_dir():
+        raise HTTPException(status_code=500, detail=f"Unsafe cleanup path: {path.name}")
+    for child in path.iterdir():
+        if preserve_gitkeep and child.name == ".gitkeep":
+            continue
+        if child.is_symlink() or child.is_file():
+            child.unlink(missing_ok=True)
+        elif child.is_dir():
+            shutil.rmtree(child)
+
+
+def _clear_runtime_artifact_dirs() -> None:
+    for path in (chat_tasks.TASKS_DIR, transcribe_tasks.TASKS_DIR):
+        _clear_directory_contents(Path(path))
+
+
+def _clear_tts_data() -> None:
+    for path in (config.TTS_OUTPUT_DIR, config.TTS_HISTORY_DIR, config.TTS_TEMP_DIR):
+        _clear_directory_contents(Path(path))
+
+
+def _delete_downloaded_models() -> None:
+    paths = config.MODEL_PATHS
+    candidates = (
+        paths.base,
+        paths.ollama,
+        paths.whisper,
+        paths.whisper_cpp,
+        paths.hf_cache,
+        paths.ctranslate2_cache,
+        paths.tts,
+        paths.piper,
+    )
+    # Remove nested model directories once, and keep the tracked root marker.
+    roots: list[Path] = []
+    for candidate in candidates:
+        resolved = Path(candidate).expanduser().resolve()
+        if resolved == Path(resolved.anchor):
+            raise HTTPException(status_code=500, detail="Refusing to clear filesystem root.")
+        if any(resolved == parent or parent in resolved.parents for parent in roots):
+            continue
+        roots = [parent for parent in roots if parent not in resolved.parents]
+        roots.append(resolved)
+    for root in roots:
+        _clear_directory_contents(root, preserve_gitkeep=root == paths.base.resolve())
+    paths.ensure()

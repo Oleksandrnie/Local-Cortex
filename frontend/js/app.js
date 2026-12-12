@@ -1,5 +1,6 @@
 // Application startup and feature composition.
 import { cachedAdminToken, privilegedRequest } from "./api.js";
+import { initAnalytics } from "./analytics.js";
 import { loadWhisperModels, renderWhisperControls } from "./asr-models.js";
 import { renderAsrTool } from "./asr-tool.js";
 import { autoResizePrompt, updateSendButtonState } from "./composer.js";
@@ -39,6 +40,7 @@ async function bootstrap() {
   autoResizePrompt();
   updateSendButtonState();
   bindEvents();
+  initAnalytics();
   runtimeControllers.mcpSettings = createMcpSettings({
     request: (path, options, auth = {}) =>
       privilegedRequest(path, options, {

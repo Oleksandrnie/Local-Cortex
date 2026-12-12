@@ -43,6 +43,20 @@
 
   <div class="composer__input-wrap">
     <textarea id="promptInput" rows="1" placeholder="Напишите сообщение…"></textarea>
+    <div class="chat-usage">
+      <button
+        class="chat-usage__trigger"
+        id="chatUsageButton"
+        type="button"
+        aria-label="Токены и контекст чата"
+        aria-expanded="false"
+        aria-controls="chatUsagePopover"
+        >◔</button
+      >
+      <div class="chat-usage__popover" id="chatUsagePopover" role="status" hidden
+        >Загрузка статистики…</div
+      >
+    </div>
     <button
       class="input-mic-button"
       id="voiceRecordButton"

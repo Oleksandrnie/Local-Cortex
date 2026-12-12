@@ -227,6 +227,7 @@ class DatabaseCleanupRequest(BaseModel):
 class DatabaseResetRequest(BaseModel):
     confirm: str = Field(max_length=64)
     vacuum: bool = True
+    delete_models: bool = False
     admin_token: str | None = None
 
 

@@ -1,4 +1,5 @@
 import { loadWhisperModels, renderWhisperControls } from "./asr-models.js";
+import { loadAnalytics, renderAnalyticsProfiles } from "./analytics.js";
 import { refreshAsrPipelineSettings, setAsrPipelineSettingsExpanded } from "./asr-settings.js";
 import { STORAGE_KEYS } from "./constants.js";
 import { renderDownloads } from "./downloads.js";
@@ -21,7 +22,16 @@ import { loadTtsLibrary, loadTtsSettings, renderTtsControls } from "./tts-librar
 import { loadVisionCache, renderVisionSettings } from "./vision-settings.js";
 
 function setSettingsTab(tabName, { persist = true, render = true } = {}) {
-  const allowed = new Set(["profile", "models", "vision", "asr", "tts", "plugins", "system"]);
+  const allowed = new Set([
+    "profile",
+    "models",
+    "vision",
+    "asr",
+    "tts",
+    "plugins",
+    "analytics",
+    "system",
+  ]);
   const next = allowed.has(tabName) ? tabName : "profile";
   state.activeSettingsTab = next;
   if (persist) {
@@ -39,6 +49,7 @@ function setSettingsTab(tabName, { persist = true, render = true } = {}) {
     ensureModelTransferPreview();
     ensureModelTransferUploads();
   }
+  if (next === "analytics") void loadAnalytics();
 }
 
 function renderSettingsTabs() {
@@ -64,6 +75,7 @@ function renderSettingsTabs() {
 }
 
 function renderSettings() {
+  renderAnalyticsProfiles();
   renderSettingsTabs();
   renderProfileOptions();
   renderProfileManagement();
@@ -98,6 +110,7 @@ function openSettings({ mcpOnly = false } = {}) {
   void loadTtsLibrary({ silent: true });
   void loadPlugins({ silent: true });
   void loadVisionCache({ silent: true });
+  if (state.activeSettingsTab === "analytics") void loadAnalytics();
   if (state.activeSettingsTab === "system") {
     ensureModelTransferPreview();
   }

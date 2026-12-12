@@ -202,9 +202,9 @@ function clearClientDatabaseState() {
 async function cleanupDatabaseGarbage() {
   const approved = await openConfirmDialog({
     eyebrow: "База данных",
-    title: "Очистить мусор БД?",
+    title: "Очистить данные и артефакты?",
     message:
-      "Будут удалены осиротевшие записи после удалённых чатов. ASR Studio записи и ручные RAG-файлы сохраняются.",
+      "Будут удалены осиротевшие записи БД и временные артефакты сборки/проверок из .temporary. Отчёты и файлы в temporary, модели и данные приложения сохраняются.",
     confirmLabel: "Очистить",
     returnFocus: els.cleanupDatabaseButton,
   });
@@ -221,7 +221,7 @@ async function cleanupDatabaseGarbage() {
     });
     setInlineStatus(
       els.databaseStatus,
-      formatDatabaseDeleted(result, "Мусор не найден."),
+      `${formatDatabaseDeleted(result, "Мусор БД не найден.")} ${result.cleaned_artifacts?.length ? `Удалены артефакты: ${result.cleaned_artifacts.join(", ")}.` : "Артефакты сборки и проверок не найдены."}`,
       "success",
     );
     setFooter("Очистка БД завершена.", "success");
@@ -242,22 +242,26 @@ async function cleanupDatabaseGarbage() {
 async function resetDatabaseFully() {
   const approved = await openConfirmDialog({
     eyebrow: "База данных",
-    title: "Полностью очистить БД?",
+    title: "Сбросить LocalCortex до заводского состояния?",
     message:
-      "Будут удалены все профили, чаты, сообщения, транскрипты, RAG-индекс и профильные RAG-папки. Загруженные модели не удаляются.",
-    confirmLabel: "Полная очистка",
+      "Будут удалены все профили и данные приложения: чаты, транскрипты, RAG-файлы, вложения, история и аудио TTS, временные файлы и артефакты. Выберите, удалять ли скачанные модели.",
+    confirmLabel: "Удалить модели",
+    secondaryLabel: "Сохранить модели",
+    secondaryValue: "keep_models",
+    dismissValue: "cancel",
     returnFocus: els.resetDatabaseButton,
   });
-  if (!approved) return;
+  if (approved === "cancel" || approved === false) return;
+  const deleteModels = approved !== "keep_models";
 
   state.databaseMaintenanceBusy = true;
   renderDatabaseMaintenance();
-  setInlineStatus(els.databaseStatus, "Полная очистка БД…", "warning");
+  setInlineStatus(els.databaseStatus, "Сброс приложения…", "warning");
 
   try {
     const result = await privilegedRequest("/database/reset", {
       method: "POST",
-      body: { confirm: "RESET_DATABASE", vacuum: true },
+      body: { confirm: "RESET_DATABASE", vacuum: true, delete_models: deleteModels },
     });
     clearClientDatabaseState();
     await loadProfiles();
@@ -271,7 +275,12 @@ async function resetDatabaseFully() {
       `${formatDatabaseDeleted(result)} Создан новый профиль Default.`,
       "success",
     );
-    setFooter("БД полностью очищена. Локальные модели не удалялись.", "success");
+    setFooter(
+      deleteModels
+        ? "LocalCortex сброшен. Скачанные модели удалены."
+        : "LocalCortex сброшен. Скачанные модели сохранены.",
+      "success",
+    );
   } catch (error) {
     setInlineStatus(
       els.databaseStatus,

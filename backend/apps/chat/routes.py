@@ -12,6 +12,7 @@ from fastapi import APIRouter, Header, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from backend.core import config
+from backend.services.token_usage import attributed, update_scope
 from backend.storage import db
 from backend.security import (
     ADMIN_TOKEN_HEADER,
@@ -462,6 +463,7 @@ def _apply_router_settings(prepared: dict, decision: model_router.RouterDecision
     }
 
 
+@attributed("chat")
 def _apply_auto_router(prepared: dict) -> dict:
     if prepared.get("source_quote") is not None:
         return prepared
@@ -587,6 +589,7 @@ def _get_profile_or_404(profile_id: int) -> dict:
     return profile
 
 
+@attributed("chat")
 def _prepare_chat_request(req: ChatRequest) -> dict:
     session_id = (req.session_id or "").strip() or None
     profile_id = req.profile_id
@@ -623,6 +626,7 @@ def _prepare_chat_request(req: ChatRequest) -> dict:
         session = db.create_session(profile_id, title=title, model_name=model_name, role=CHAT_ROLE)
         session_id = session["id"]
 
+    update_scope(profile_id=profile_id, session_id=session_id)
     model_name = (
         session["model_name"] if session else normalize_model_name(req.model or req.model_name)
     )
@@ -913,6 +917,7 @@ def cancel_knowledge_search_task(
 
 
 @router.post("/chat")
+@attributed("chat")
 def chat(req: ChatRequest):
     started = time.perf_counter()
     session_id = None
@@ -1042,6 +1047,7 @@ def chat(req: ChatRequest):
 
 
 @router.post("/chat/tasks")
+@attributed("chat")
 def start_chat_task(req: ChatRequest):
     prepared = _prepare_chat_request(req)
     session_id = prepared["session_id"]

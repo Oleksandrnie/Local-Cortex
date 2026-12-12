@@ -1,0 +1,32 @@
+<section class="settings-group analytics" data-settings-tab-panel="analytics" hidden>
+  <div class="settings-group__header">
+    <div><p class="eyebrow">Использование моделей</p><h4>Токены</h4></div>
+    <button class="button button--ghost" id="refreshAnalyticsButton" type="button">Обновить</button>
+  </div>
+  <div class="analytics-filters">
+    <label class="field"
+      ><span class="field__label">Область</span
+      ><select class="field__control" id="analyticsProfileSelect"
+        ><option value="">Всё приложение</option></select
+      ></label
+    >
+    <label class="field"
+      ><span class="field__label">С даты</span
+      ><input class="field__control" id="analyticsDateFrom" type="date"
+    /></label>
+    <label class="field"
+      ><span class="field__label">По дату</span
+      ><input class="field__control" id="analyticsDateTo" type="date"
+    /></label>
+  </div>
+  <p class="inline-status" id="analyticsStatus" role="status"
+    >Выберите период и область статистики.</p
+  >
+  <div class="analytics-metrics" id="analyticsTotals"></div>
+  <p class="subtle"
+    >Учёт начинается после включения аналитики. Показываются данные, сообщённые движком. «Нет
+    данных» означает, что показатель не предоставлен. Кэш входит во входные токены, thinking может
+    входить в выходные; они не прибавляются повторно.</p
+  >
+  <div id="analyticsBreakdowns"></div>
+</section>

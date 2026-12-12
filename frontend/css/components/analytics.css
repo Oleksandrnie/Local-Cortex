@@ -1,0 +1,111 @@
+.analytics-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.analytics-metric {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.analytics-metric span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.analytics-metric strong {
+  font-size: 20px;
+}
+
+.analytics-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.analytics-table th,
+.analytics-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.analytics-table th:first-child,
+.analytics-table td:first-child {
+  text-align: left;
+}
+
+.chat-usage {
+  position: absolute;
+  top: 50%;
+  right: 46px;
+  transform: translateY(-50%);
+}
+
+.chat-usage__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 23px;
+}
+
+.chat-usage__trigger:hover,
+.chat-usage__trigger:focus-visible {
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.chat-usage__popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  z-index: var(--z-tooltip);
+  width: min(320px, calc(100vw - 110px));
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.chat-usage__popover p {
+  margin: 6px 0;
+}
+
+.composer .composer__input-wrap textarea {
+  padding-right: 88px;
+}
+
+.composer .composer__input-wrap--knowledge-search textarea {
+  padding-right: 132px;
+}
+
+.composer__input-wrap--knowledge-search .chat-usage {
+  right: 90px;
+}

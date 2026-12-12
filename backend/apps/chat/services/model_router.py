@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import HTTPException
 
 from backend.apps.chat.services import model_residency, ollama_runtime
+from backend.services.token_usage import attributed
 
 AUTO_MODEL_ID = "__auto_router__"
 AUTO_MODEL_TITLE = "Auto / Smart Router"
@@ -286,6 +287,7 @@ def validate_router_decision(raw_json: str) -> RouterDecision:
     return decision
 
 
+@attributed("router")
 def route_model(
     user_message: str,
     context: dict[str, Any] | None = None,

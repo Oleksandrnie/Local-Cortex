@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.services.token_usage import attributed
+
 import hashlib
 import json
 import logging
@@ -838,6 +840,7 @@ def processed_transcript_context(
     return text, warnings
 
 
+@attributed("chat_summary")
 def maybe_compress_session_history(
     *,
     service: "ChatService",
@@ -1022,6 +1025,7 @@ class ChatService:
                 )
             yield replace(event, reasoning="" if think is False else event.reasoning)
 
+    @attributed()
     def chat_completion_result(
         self,
         model: str,
@@ -1108,6 +1112,7 @@ class ChatService:
     def chat_completion(self, model: str, messages: list[dict[str, str]], *, settings: dict) -> str:
         return self.chat_completion_result(model, messages, settings=settings).content
 
+    @attributed()
     def chat_completion_stream_events(
         self,
         model: str,

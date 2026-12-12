@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.services import token_usage
+
 import hashlib
 import ipaddress
 import json
@@ -156,6 +158,8 @@ class OllamaEmbeddingProvider:
         except (error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             raise EmbeddingProviderError(f"ollama_embedding_request_failed:{exc}") from exc
         vectors = parsed.get("embeddings") if isinstance(parsed, dict) else None
+        if isinstance(parsed, dict):
+            token_usage.record(parsed, self.descriptor.model, tool="rag_embeddings")
         return _validate_vectors(
             vectors, expected_count=len(texts), dimensions=self.descriptor.dimensions
         )

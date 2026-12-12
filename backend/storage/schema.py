@@ -26,6 +26,25 @@ def initialize_schema(conn: sqlite3.Connection, default_preferences: str) -> Non
             is_active INTEGER NOT NULL DEFAULT 1
         );
 
+        CREATE TABLE IF NOT EXISTS token_usage_events (
+            id TEXT PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            profile_id INTEGER NULL,
+            session_id TEXT NULL,
+            model TEXT NOT NULL,
+            tool TEXT NOT NULL,
+            input_tokens INTEGER NULL,
+            output_tokens INTEGER NULL,
+            cached_tokens INTEGER NULL,
+            thinking_tokens INTEGER NULL,
+            context_limit INTEGER NULL,
+            source TEXT NOT NULL DEFAULT 'ollama'
+        );
+        CREATE INDEX IF NOT EXISTS idx_token_usage_scope_date
+        ON token_usage_events(profile_id, session_id, created_at);
+        CREATE INDEX IF NOT EXISTS idx_token_usage_session_date
+        ON token_usage_events(session_id, created_at);
+
         CREATE TABLE IF NOT EXISTS chat_sessions (
             id TEXT PRIMARY KEY,
             profile_id INTEGER NOT NULL,

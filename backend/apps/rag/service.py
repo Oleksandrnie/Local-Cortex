@@ -11,6 +11,7 @@ from typing import Any, Callable
 from fastapi import HTTPException, UploadFile
 
 from backend.core import config
+from backend.services.token_usage import attributed
 from backend.storage import db
 from backend.apps.rag import embeddings, retrieval
 from backend.apps.telegram_search import parser as telegram
@@ -570,6 +571,7 @@ def delete_asr_context_for_transcript(profile_id: int, transcript_id: int | str)
     )
 
 
+@attributed("rag_index")
 def ingest_sources(profile_id: int, *, force: bool = False) -> dict[str, Any]:
     if not db.get_profile(profile_id):
         raise HTTPException(status_code=404, detail="profile_not_found")
@@ -712,6 +714,7 @@ def ingest_sources(profile_id: int, *, force: bool = False) -> dict[str, Any]:
     }
 
 
+@attributed("rag_index")
 def reindex_embeddings(
     profile_id: int,
     *,
@@ -830,6 +833,7 @@ class SearchCorpus:
     lexical_cache: dict[int, Any] = field(default_factory=dict)
 
 
+@attributed()
 def prepare_search_corpus(
     profile_id: int, provider: embeddings.EmbeddingProvider, *, session_id: str | None = None
 ) -> SearchCorpus:

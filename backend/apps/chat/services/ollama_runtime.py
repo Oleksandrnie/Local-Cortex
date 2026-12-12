@@ -15,6 +15,7 @@ from urllib.parse import urlsplit, urlunsplit
 from backend.core import config
 from backend.services.http_client import http_urlopen
 from backend.services.thinking import validate_thinking
+from backend.services import token_usage
 
 LOGGER = logging.getLogger(__name__)
 
@@ -362,6 +363,7 @@ def chat_completion_result(
         allow_cpu_fallback=allow_cpu_fallback,
     )
     message = response.get("message") if isinstance(response.get("message"), dict) else {}
+    token_usage.record(response, model_name, context_limit=num_ctx)
     return ChatCompletionResult(
         content=str(message.get("content") or response.get("response") or ""),
         reasoning=str(message.get("thinking") or response.get("thinking") or ""),
@@ -404,6 +406,7 @@ def chat_completion_with_tools(
     )
     message = response.get("message") if isinstance(response.get("message"), dict) else {}
     calls = message.get("tool_calls")
+    token_usage.record(response, model_name, context_limit=options.get("num_ctx"))
     return ChatCompletionResult(
         content=str(message.get("content") or response.get("response") or ""),
         reasoning=str(message.get("thinking") or response.get("thinking") or ""),
@@ -459,6 +462,8 @@ def chat_completion_stream_events(
         yielded = False
         try:
             for parsed in _post_json_stream("/api/chat", current_payload):
+                if parsed.get("done"):
+                    token_usage.record(parsed, model_name, context_limit=num_ctx)
                 message = parsed.get("message") if isinstance(parsed.get("message"), dict) else {}
                 event = ChatStreamEvent(
                     content=str(message.get("content") or parsed.get("response") or ""),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.services.token_usage import attributed
+
 import json
 import logging
 import math
@@ -326,6 +328,7 @@ def _set_worker_status(
     _atomic_write_json(status_path, {"state": state, "message": message})
 
 
+@attributed("chat")
 def _chat_worker(
     model_name: str,
     messages: list[dict[str, Any]],
