@@ -1,0 +1,42 @@
+<section class="message-scroll" id="messageScroll">
+  <div class="chat-model-notice" id="chatModelNotice" hidden>
+    <div>
+      <strong>Нет загруженных моделей.</strong>
+      <span>Перейдите в настройки и скачайте модель.</span>
+    </div>
+    <button class="button button--primary" id="chatModelNoticeSettingsButton" type="button"
+      >Открыть настройки</button
+    >
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-state__card">
+      <p class="eyebrow">Локальный чат</p>
+      <h3>Только диалог и ответы</h3>
+      <p
+        >Выберите существующий чат или начните новый. Фото, аудио и видео можно прикрепить через
+        меню <code>+</code> возле поля ввода.
+      </p>
+    </div>
+  </div>
+
+  <div class="message-list" id="messageList"></div>
+  <span
+    id="chatWaitingStatus"
+    class="chat-waiting-status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></span>
+  <div id="messageScrollEnd" class="message-scroll-end" aria-hidden="true"></div>
+</section>
+
+<button
+  class="scroll-jump"
+  id="scrollTopButton"
+  type="button"
+  hidden
+  aria-label="Перейти к последнему сообщению"
+  title="Перейти к последнему сообщению"
+  >↓</button
+>

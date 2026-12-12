@@ -1,0 +1,85 @@
+<form class="composer" id="composerForm">
+  <div
+    class="composer-attachments"
+    id="composerAttachments"
+    role="list"
+    aria-label="Изображения к сообщению"
+    aria-live="polite"
+    hidden
+  ></div>
+  <div class="composer__tools">
+    <div class="composer-menu">
+      <button
+        class="composer-menu__trigger"
+        id="composerMenuButton"
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-label="Открыть меню действий"
+      >
+        <span aria-hidden="true">+</span>
+      </button>
+      <div class="composer-menu__dropdown" id="composerMenu" hidden>
+        <button class="composer-menu__item" id="imageMenuItem" type="button">Изображение</button>
+        <button class="composer-menu__item" id="fileMenuItem" type="button"
+          >Фото в текст (OCR)</button
+        >
+        <button class="composer-menu__item" id="transcribeMenuItem" type="button"
+          >Транскрибировать</button
+        >
+        <button class="composer-menu__item" id="speakMenuItem" type="button">Озвучить</button>
+      </div>
+    </div>
+    <input
+      id="chatImageInput"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      multiple
+      hidden
+    />
+    <input id="transcribeInput" type="file" accept="audio/*,video/*" hidden />
+    <input id="ocrImageInput" type="file" accept="image/*" hidden />
+  </div>
+
+  <div class="composer__input-wrap">
+    <textarea id="promptInput" rows="1" placeholder="Напишите сообщение…"></textarea>
+    <button
+      class="input-mic-button"
+      id="voiceRecordButton"
+      type="button"
+      aria-label="Записать голос"
+      title="Записать голос"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 15.25a3.75 3.75 0 0 0 3.75-3.75V7a3.75 3.75 0 0 0-7.5 0v4.5A3.75 3.75 0 0 0 12 15.25Zm6.25-3.75a.75.75 0 0 0-1.5 0 4.75 4.75 0 1 1-9.5 0 .75.75 0 0 0-1.5 0 6.26 6.26 0 0 0 5.5 6.21V20H9.5a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5h-1.75v-2.29a6.26 6.26 0 0 0 5.5-6.21Z"
+        ></path>
+      </svg>
+    </button>
+    <button
+      class="knowledge-search-indicator"
+      id="knowledgeSearchIndicator"
+      type="button"
+      aria-label="Поиск по базе включён. Открыть настройки RAG"
+      title="Поиск по базе включён"
+      aria-haspopup="menu"
+      aria-controls="ragQuickMenu"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+        <path d="m15.4 15.4 4.2 4.2"></path>
+        <path d="M8.2 10.8h5.2M10.8 8.2v5.2"></path>
+      </svg>
+    </button>
+    <div
+      class="voice-model-menu"
+      id="voiceModelMenu"
+      hidden
+      role="menu"
+      aria-label="Выбор модели транскрибации"
+    ></div>
+  </div>
+
+  <button class="send-button" id="sendButton" type="submit" disabled>Отправить</button>
+</form>

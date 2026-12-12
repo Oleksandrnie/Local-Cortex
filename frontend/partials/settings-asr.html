@@ -1,0 +1,154 @@
+<section class="settings-group settings-group--asr" data-settings-tab-panel="asr">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">ASR · распознавание</p>
+      <h4>Whisper модели</h4>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <label class="field">
+      <span class="field__label">ASR модель (Whisper)</span>
+      <select id="whisperModelSelect" class="field__control"></select>
+      <span class="field__description"
+        >large-v3-turbo обычно лучший баланс качества и скорости для длинных созвонов.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Язык распознавания</span>
+      <select id="promptPresetSelect" class="field__control">
+        <option value="auto">Авто</option>
+        <option value="ru">Русский</option>
+        <option value="en">Английский</option>
+      </select>
+      <span class="field__description"
+        >Авто определяет язык по аудио. Русский и английский задают язык распознавания без
+        дополнительных подсказок.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Beam size</span>
+      <input id="asrBeamSizeInput" class="field__control" type="number" min="1" max="10" step="1" />
+      <span class="field__description"
+        >Сколько вариантов декодирования проверяет Whisper. 1 быстрее, 5 обычно точнее; выше 5
+        медленнее.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Threads</span>
+      <input id="asrThreadsInput" class="field__control" type="number" min="0" max="32" step="1" />
+      <span class="field__description"
+        >Потоки CPU для whisper.cpp. 4 — базовый стабильный вариант; 0 оставляет авто/настройку
+        окружения.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Контекст анализа</span>
+      <textarea
+        id="asrAnalysisPromptInput"
+        class="field__control"
+        rows="4"
+        placeholder="Например: я IT-специалист; повторы в речи часто означают важные задачи или уточнения; различай текущее состояние, цель, гипотезы и решения."
+      ></textarea>
+      <span class="field__description"
+        >Профильный system prompt для ASR summary/structure. Не влияет на
+        Whisper-транскрибацию.</span
+      >
+    </label>
+  </div>
+
+  <section class="pipeline-settings-panel" id="asrPipelineSettingsPanel">
+    <div class="settings-group__header settings-group__header--inner">
+      <div>
+        <p class="eyebrow">Pipeline</p>
+        <h4>Анализ после транскрибации</h4>
+      </div>
+      <button
+        class="pipeline-settings-toggle"
+        id="asrPipelineSettingsToggleButton"
+        type="button"
+        aria-expanded="false"
+        aria-controls="asrPipelineSettingsBody"
+        title="Развернуть настройки анализа"
+      >
+        <span class="pipeline-settings-toggle__icon" aria-hidden="true">⌄</span>
+      </button>
+    </div>
+    <div class="pipeline-settings-body" id="asrPipelineSettingsBody" hidden>
+      <div class="info-card">
+        <span class="info-card__label">Настройки</span>
+        <strong id="asrPipelineSettingsSummary">Профиль не выбран</strong>
+      </div>
+      <label class="field field--checkbox">
+        <input id="asrFullAnalysisEnabledToggle" type="checkbox" />
+        <span class="field__checkbox-copy">
+          <strong>Разрешить полный анализ</strong>
+          <small
+            >Запускает все стадии pipeline и может сильно нагревать Mac. Включайте только
+            осознанно.</small
+          >
+        </span>
+      </label>
+      <label class="field field--checkbox">
+        <input id="asrDiagnosticsEnabledToggle" type="checkbox" />
+        <span class="field__checkbox-copy">
+          <strong>Вести ASR-логи</strong>
+          <small
+            >При включении создаётся папка diagnostics для ASR pipeline. При выключении папка
+            удаляется.</small
+          >
+        </span>
+      </label>
+      <label class="field">
+        <span class="field__label">Thinking LLM стадий</span>
+        <select id="asrPipelineThinkSelect" class="field__control">
+          <option value="off">Выключено</option>
+          <option value="on">Включено</option>
+          <option value="auto">Авто Ollama</option>
+        </select>
+      </label>
+      <div class="pipeline-stage-settings" id="asrPipelineSettingsGrid"></div>
+      <div class="button-row">
+        <button class="button button--primary" id="saveAsrPipelineSettingsButton" type="button"
+          >Сохранить анализ</button
+        >
+        <button class="button button--ghost" id="resetAsrPipelineSettingsButton" type="button"
+          >Сбросить стадии</button
+        >
+      </div>
+      <p class="inline-status" id="asrPipelineSettingsStatus"></p>
+    </div>
+  </section>
+
+  <div class="button-row">
+    <button class="button button--ghost" id="refreshAsrModelsButton" type="button"
+      >Обновить модели</button
+    >
+  </div>
+
+  <p class="inline-status" id="asrSettingsStatus"
+    >Кнопка <code>Транскрибировать</code> в меню <code>+</code> использует эти ASR-настройки.
+  </p>
+  <div class="library-block">
+    <button
+      class="library-toggle"
+      id="asrLibraryToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="asrLibraryPanel"
+    >
+      <span class="library-toggle__copy">
+        <span class="library-toggle__title">Библиотека ASR-моделей Whisper</span>
+        <span class="library-toggle__meta" id="asrLibraryMeta">Свернуто</span>
+      </span>
+      <span class="library-toggle__icon" aria-hidden="true">⌄</span>
+    </button>
+    <div class="library-panel" id="asrLibraryPanel" hidden>
+      <div class="model-library" id="asrModelLibrary"></div>
+    </div>
+  </div>
+</section>

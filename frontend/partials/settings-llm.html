@@ -1,0 +1,377 @@
+<section class="settings-group" data-settings-tab-panel="models">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">LLM · текст</p>
+      <h4>Модели и параметры LLM</h4>
+    </div>
+  </div>
+
+  <label class="field field--checkbox generation-toggle-card">
+    <input
+      id="streamingEnabledToggle"
+      type="checkbox"
+      aria-describedby="streamingEnabledDescription"
+    />
+    <span class="generation-toggle-card__body">
+      <span class="generation-toggle-card__eyebrow">Generation</span>
+      <span class="generation-toggle-card__title">Стриминг ответов</span>
+      <span class="generation-toggle-card__text" id="streamingEnabledDescription"
+        >Показывать ответ модели по мере генерации, а не ждать полный результат.</span
+      >
+    </span>
+  </label>
+
+  <label class="field field--checkbox">
+    <input id="chatConsoleDiagnosticsToggle" type="checkbox" />
+    <span class="field__checkbox-copy">
+      <strong>Выводить диагностику чата в консоль</strong>
+      <small
+        >По умолчанию выключено. При включении показывает модель, режим thinking, длительность,
+        токены и код/канал ошибки; тексты запросов и ответов не записываются.</small
+      >
+    </span>
+  </label>
+
+  <label class="field">
+    <span class="field__label">LLM модель</span>
+    <select id="llmModelSelect" class="field__control"></select>
+  </label>
+
+  <div class="button-row">
+    <button class="button button--ghost" id="refreshModelsButton" type="button"
+      >Обновить список</button
+    >
+    <button class="button button--ghost" id="deleteModelButton" type="button"
+      >Удалить текущую</button
+    >
+  </div>
+
+  <div class="chip-list" id="recommendedModels"></div>
+  <div class="library-block">
+    <button
+      class="library-toggle"
+      id="chatLibraryToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="chatLibraryPanel"
+    >
+      <span class="library-toggle__copy">
+        <span class="library-toggle__title">Библиотека LLM-моделей</span>
+        <span class="library-toggle__meta" id="chatLibraryMeta">Свернуто</span>
+      </span>
+      <span class="library-toggle__icon" aria-hidden="true">⌄</span>
+    </button>
+    <div class="library-panel" id="chatLibraryPanel" hidden>
+      <div class="model-library" id="chatModelLibrary"></div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <span class="info-card__label">Применяется к</span>
+    <strong id="modelSettingsSummary">Профиль и модель не выбраны</strong>
+  </div>
+
+  <div class="settings-grid">
+    <label class="field">
+      <span class="field__label">Temperature</span>
+      <input
+        id="temperatureInput"
+        class="field__control"
+        type="number"
+        min="0"
+        max="2"
+        step="0.01"
+        placeholder="0.25"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">История чата, пар сообщений</span>
+      <input
+        id="memTurnsInput"
+        class="field__control"
+        type="number"
+        min="0"
+        max="100"
+        step="1"
+        placeholder="6"
+      />
+      <span class="field__description"
+        >Только текущий чат. Одна пара — сообщение пользователя и завершённый ответ ассистента; 0
+        отключает историю.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Output tokens</span>
+      <input
+        id="maxTokensInput"
+        class="field__control"
+        type="number"
+        min="1"
+        step="1"
+        placeholder="512"
+      />
+    </label>
+
+    <label class="field" id="ollamaThinkField" hidden>
+      <span class="field__label">Thinking — режим / уровень</span>
+      <select
+        id="ollamaThinkSelect"
+        class="field__control"
+        aria-describedby="ollamaThinkDescription"
+      ></select>
+      <span class="field__description" id="ollamaThinkDescription"
+        >Режим рассуждения модели, не видимость trace. Auto использует значение Ollama по умолчанию.
+        Trace открывается отдельно через &gt;_ у ответа.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Thinking tokens</span>
+      <input
+        id="thinkingTokensInput"
+        class="field__control"
+        type="number"
+        min="2048"
+        max="32768"
+        step="1"
+        placeholder="4096"
+      />
+      <span class="field__description"
+        >По умолчанию 4096, минимум 2048. Output tokens — отдельный лимит финального ответа.</span
+      >
+    </label>
+
+    <label class="field">
+      <span class="field__label">Макс. токенов контекста</span>
+      <input
+        id="numCtxInput"
+        class="field__control"
+        type="number"
+        min="1"
+        step="1"
+        placeholder="32768"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Override удержания модели</span>
+      <span class="keep-alive-control">
+        <input
+          id="ollamaKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="1"
+        />
+        <select id="ollamaKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m">мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+  </div>
+
+  <div class="info-card">
+    <span class="info-card__label">Resident-модели Ollama</span>
+    <strong
+      >Лимит применяется только к target-моделям localCortex. Router qwen3:0.6b живёт
+      отдельно.</strong
+    >
+  </div>
+
+  <div class="settings-grid">
+    <label class="field">
+      <span class="field__label">Максимум target-моделей в памяти</span>
+      <select id="maxResidentTargetModelsSelect" class="field__control">
+        <option value="1">1 — экономно</option>
+        <option value="2">2 — рекомендовано</option>
+        <option value="3">3 — расширенно</option>
+        <option value="4">4 — высокий риск</option>
+        <option value="5">5 — сервер</option>
+      </select>
+    </label>
+
+    <label class="field field--checkbox">
+      <input id="allowLightWithHeavyToggle" type="checkbox" />
+      <span>Разрешить light рядом с heavy</span>
+    </label>
+
+    <label class="field field--checkbox">
+      <input id="singleLargeTargetModelToggle" type="checkbox" checked />
+      <span>Одна medium/code/heavy модель в памяти</span>
+    </label>
+
+    <label class="field field--checkbox">
+      <input id="preloadManualSelectToggle" type="checkbox" />
+      <span>Preload модели при ручном выборе</span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Auto target keep_alive</span>
+      <span class="keep-alive-control">
+        <input
+          id="autoTargetKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="4"
+        />
+        <select id="autoTargetKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m" selected>мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Manual keep_alive</span>
+      <span class="keep-alive-control">
+        <input
+          id="manualKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="4"
+        />
+        <select id="manualKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m" selected>мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Code keep_alive</span>
+      <span class="keep-alive-control">
+        <input
+          id="codeKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="2"
+        />
+        <select id="codeKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m" selected>мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Heavy keep_alive</span>
+      <span class="keep-alive-control">
+        <input
+          id="heavyKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="60"
+        />
+        <select id="heavyKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m">мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Router keep_alive</span>
+      <span class="keep-alive-control">
+        <input
+          id="routerKeepAliveInput"
+          class="field__control"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="2"
+        />
+        <select id="routerKeepAliveUnitSelect" class="field__control">
+          <option value="s">сек</option>
+          <option value="m" selected>мин</option>
+          <option value="h">час</option>
+        </select>
+      </span>
+    </label>
+
+    <label class="field field--checkbox">
+      <input id="showRouterThinkingToggle" type="checkbox" />
+      <span class="field__checkbox-copy">
+        <span>Показывать Thinking у Auto / Smart Router</span>
+        <small>На главном экране добавляет switch для router в меню выбора моделей.</small>
+      </span>
+    </label>
+  </div>
+
+  <div class="residency-help-row">
+    <button
+      class="model-info-button residency-help-button"
+      type="button"
+      aria-label="Инструкция по настройке resident-моделей"
+      data-tooltip="Рекомендация для MacBook Pro 16GB:&#10;- Максимум target-моделей: 1.&#10;- При ручном выборе новая target-модель выгружает предыдущую.&#10;- Manual keep_alive: минимум 5 минут.&#10;- Auto target keep_alive: 4–6 минут, если часто продолжаете диалог.&#10;- Router qwen3:0.6b: 2 минуты, в лимит target-моделей не входит.&#10;- Preload включайте только если хотите загружать модель сразу при ручном выборе."
+      >?</button
+    >
+  </div>
+
+  <div class="button-row">
+    <button class="button button--primary" id="saveModelSettingsButton" type="button"
+      >Сохранить</button
+    >
+    <button class="button button--ghost" id="resetModelSettingsButton" type="button"
+      >Сбросить к умолчанию</button
+    >
+  </div>
+
+  <p class="inline-status" id="modelSettingsStatus"></p>
+  <details class="ollama-installer">
+    <summary class="ollama-installer__summary" id="ollamaInstallerTitle">
+      <span>
+        <span class="eyebrow">Установка · Только Ollama LLM</span>
+        <span class="ollama-installer__title">Добавить чат-модель</span>
+      </span>
+      <span class="subtle" id="ollamaInstallerActivity" aria-live="polite"></span>
+    </summary>
+    <div class="ollama-installer__content">
+      <label class="field" for="downloadModelInput">
+        <span class="field__label">Имя модели или команда установки Ollama</span>
+        <textarea
+          id="downloadModelInput"
+          class="field__control"
+          rows="3"
+          maxlength="1024"
+          spellcheck="false"
+          aria-describedby="ollamaInstallerHelp ollamaInstallerStatus"
+          placeholder="ollama pull model:tag"
+        ></textarea>
+      </label>
+      <p class="subtle" id="ollamaInstallerHelp"
+        >Укажите имя модели или команду ollama pull &lt;модель&gt;. Команду ollama run добавлять не
+        нужно; если она есть во вставленном блоке, установщик её проигнорирует. После загрузки
+        совместимая chat-модель появится в общем списке — выберите её вручную. LLM и Vision
+        используют общее хранилище Ollama. Другие команды и shell-скрипты не поддерживаются.</p
+      >
+      <div class="button-row">
+        <button class="button button--primary" id="downloadModelButton" type="button"
+          >Скачать модель</button
+        >
+      </div>
+      <p class="inline-status" id="ollamaInstallerStatus" role="status"></p>
+      <div
+        class="ollama-installer__downloads"
+        id="ollamaInstallerDownloads"
+        aria-label="Загрузки Ollama"
+      ></div>
+    </div>
+  </details>
+</section>

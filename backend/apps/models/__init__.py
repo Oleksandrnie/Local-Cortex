@@ -1,0 +1,1 @@
+"""localCortex apps models package."""

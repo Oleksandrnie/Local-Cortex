@@ -1,0 +1,43 @@
+<div class="modal-backdrop" id="ocrBackdrop" hidden>
+  <section
+    class="settings-panel settings-panel--compact ocr-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ocrTitle"
+  >
+    <header class="settings-panel__header">
+      <div>
+        <p class="eyebrow">OCR</p>
+        <h3 id="ocrTitle">Фото в текст</h3>
+      </div>
+      <button class="button button--ghost" id="closeOcrButton" type="button">Закрыть</button>
+    </header>
+
+    <div class="settings-panel__content ocr-panel__content">
+      <p class="inline-status" id="ocrStatus"
+        >Выберите фото или изображение через меню <code>+</code> и дождитесь OCR.</p
+      >
+      <p class="subtle" id="ocrMeta"
+        >OCR по изображению: текст можно поправить и затем вставить в чат или сразу отправить.</p
+      >
+      <label class="ocr-editor">
+        <span class="field__label">Текст OCR</span>
+        <textarea
+          id="ocrTextOutput"
+          class="tool-textarea"
+          rows="10"
+          placeholder="Здесь появится текст из изображения..."
+        ></textarea>
+      </label>
+      <div class="button-row ocr-panel__actions">
+        <button class="button button--primary" id="ocrInsertPromptButton" type="button"
+          >Вставить в промпт</button
+        >
+        <button class="button button--ghost" id="ocrSendButton" type="button"
+          >Отправить в чат</button
+        >
+        <button class="button button--ghost" id="ocrClearButton" type="button">Очистить</button>
+      </div>
+    </div>
+  </section>
+</div>

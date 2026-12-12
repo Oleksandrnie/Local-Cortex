@@ -1,0 +1,25 @@
+{
+  "name": "localcortex-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint frontend --max-warnings 0",
+    "lint:css": "stylelint \"frontend/**/*.css\" --max-warnings 0",
+    "lint:html": "html-validate \"frontend/**/*.html\"",
+    "format": "prettier --write frontend package.json eslint.config.js .prettierrc.json .stylelintrc.json .htmlvalidate.json",
+    "format:check": "prettier --check frontend package.json eslint.config.js .prettierrc.json .stylelintrc.json .htmlvalidate.json",
+    "check": "npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "html-validate": "11.28.0",
+    "prettier": "3.10.2",
+    "stylelint": "18.2.0"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

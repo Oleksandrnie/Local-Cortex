@@ -1,0 +1,302 @@
+<section class="tool-window" id="asrToolWindow" hidden>
+  <header class="tool-window__header" data-tool-drag="asr">
+    <div>
+      <p class="eyebrow">ASR</p>
+      <h3>ASR Studio</h3>
+    </div>
+    <div class="tool-window__actions">
+      <button class="tool-window__icon" id="asrToolMinimizeButton" type="button" title="Свернуть"
+        >_</button
+      >
+      <button
+        class="tool-window__icon"
+        id="asrToolFullscreenButton"
+        type="button"
+        title="На весь экран"
+        >□</button
+      >
+      <button
+        class="tool-window__icon tool-window__icon--danger"
+        id="asrToolCloseButton"
+        type="button"
+        title="Закрыть"
+        >✕</button
+      >
+    </div>
+  </header>
+  <div class="tool-window__body tool-window__body--asr">
+    <div class="tool-panel asr-studio-main">
+      <div class="asr-layout-grid" id="asrLayoutGrid">
+        <aside class="tool-sidebar asr-history-column">
+          <div class="tool-sidebar__head">
+            <div class="asr-history-column__title">
+              <h4>База транскрибаций</h4>
+              <button
+                class="asr-history-column__toggle"
+                id="asrHistoryToggleButton"
+                type="button"
+                aria-expanded="true"
+                aria-label="Свернуть базу транскрибаций"
+                title="Свернуть базу транскрибаций"
+                >◀</button
+              >
+            </div>
+            <label class="asr-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="asrToolHistorySearchInput" type="search" placeholder="Поиск в базе..." />
+            </label>
+          </div>
+          <div class="tool-history" id="asrToolHistoryList"></div>
+          <div
+            class="session-context-menu"
+            id="asrHistoryContextMenu"
+            hidden
+            role="menu"
+            aria-label="Действия с транскрибацией"
+          >
+            <button
+              class="session-context-menu__item"
+              id="renameAsrTranscriptMenuItem"
+              type="button"
+              role="menuitem"
+            >
+              Переименовать
+            </button>
+          </div>
+        </aside>
+
+        <section class="asr-result-column">
+          <button
+            class="asr-history-reopen"
+            id="asrHistoryReopenButton"
+            type="button"
+            aria-label="Развернуть базу транскрибаций"
+            title="Развернуть базу транскрибаций"
+            hidden
+            >▶ База</button
+          >
+          <label class="asr-search asr-search--primary">
+            <span aria-hidden="true">⌕</span>
+            <input id="asrToolSearchInput" type="search" placeholder="Поиск в тексте" />
+          </label>
+
+          <div class="asr-file-card" id="asrToolFileCard" role="button" tabindex="0">
+            <span class="asr-file-card__play" aria-hidden="true">▶</span>
+            <span class="asr-file-card__body">
+              <strong id="asrToolFileTitle">Файл не выбран</strong>
+              <small id="asrToolFileMeta">Загрузите аудио или видео для транскрибации</small>
+            </span>
+            <span class="asr-file-card__actions">
+              <button class="asr-file-card__action" id="asrToolRetranscribeButton" type="button"
+                >Пересоздать</button
+              >
+            </span>
+          </div>
+
+          <div class="asr-tabs" role="tablist" aria-label="Разделы ASR Studio">
+            <button class="asr-tab asr-tab--active" type="button" data-asr-tab="text">Текст</button>
+            <button class="asr-tab" type="button" data-asr-tab="summary">Саммари</button>
+            <button class="asr-tab" type="button" data-asr-tab="tasks">Задачи</button>
+            <button class="asr-tab" type="button" data-asr-tab="roles">Роли</button>
+          </div>
+
+          <div class="asr-content-grid">
+            <div class="asr-tab-stack">
+              <section class="asr-tab-panel asr-tab-panel--active" data-asr-tab-panel="text">
+                <label class="asr-transcript-editor">
+                  <span class="field__label">Текст транскрибации</span>
+                  <textarea
+                    id="asrToolOutput"
+                    class="tool-textarea asr-transcript-textarea"
+                    rows="10"
+                    placeholder="Результат транскрибации появится здесь..."
+                  ></textarea>
+                </label>
+              </section>
+
+              <section class="asr-tab-panel" data-asr-tab-panel="summary">
+                <div class="pipeline-output" id="asrToolPipelinePanel" hidden>
+                  <div class="pipeline-output__header">
+                    <strong>Результат обработки</strong>
+                    <span id="asrToolPipelineMeta"></span>
+                  </div>
+                  <div class="asr-markdown-output" id="asrToolPipelineOutput"></div>
+                </div>
+              </section>
+
+              <section class="asr-tab-panel" data-asr-tab-panel="tasks">
+                <div class="asr-markdown-output asr-tasks-output" id="asrToolTasksOutput"
+                  >Задачи появятся после анализа транскрипта.</div
+                >
+              </section>
+
+              <section class="asr-tab-panel" data-asr-tab-panel="roles">
+                <section class="speaker-editor-panel" id="asrToolSpeakerPanel" hidden>
+                  <div class="speaker-editor-panel__head">
+                    <strong>Роли участников</strong>
+                    <span>Можно вручную указать, кто говорит в каждом сегменте</span>
+                  </div>
+                  <div class="speaker-editor__columns" aria-hidden="true">
+                    <span>Сегмент</span>
+                    <span>Говорящий</span>
+                    <span>Текст</span>
+                  </div>
+                  <div class="speaker-editor" id="asrToolSpeakerEditor"></div>
+                  <div class="button-row">
+                    <button
+                      class="button button--ghost"
+                      id="asrToolSaveSpeakersButton"
+                      type="button"
+                      >Сохранить роли</button
+                    >
+                    <button
+                      class="button button--ghost"
+                      id="asrToolRegenerateSummaryButton"
+                      type="button"
+                      >Пересобрать саммари</button
+                    >
+                  </div>
+                </section>
+              </section>
+            </div>
+          </div>
+
+          <div class="asr-bottom-bar">
+            <p class="inline-status" id="asrToolStatus"
+              >Выберите аудио или видео для транскрибации.</p
+            >
+            <p class="subtle" id="asrToolMeta"
+              >История ASR Studio хранится отдельно от быстрой диктовки.</p
+            >
+            <div class="button-row">
+              <button class="button button--primary" id="asrToolCopyButton" type="button"
+                >Копировать</button
+              >
+              <button class="button button--primary" id="asrToolSaveContextButton" type="button"
+                >Сохранить в контекст</button
+              >
+              <button class="button button--primary" id="asrToolDownloadButton" type="button"
+                >Скачать TXT</button
+              >
+              <button class="button button--primary" id="asrToolInsertPromptButton" type="button"
+                >Добавить к промпту</button
+              >
+            </div>
+            <div class="asr-pipeline-route">
+              <div
+                class="pipeline-steps"
+                id="asrToolPipelineSteps"
+                aria-label="Путь pipeline"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="asr-control-column">
+          <div class="tool-toolbar asr-studio-toolbar">
+            <button class="button button--primary" id="asrToolChooseFileButton" type="button"
+              >Выбрать файл</button
+            >
+            <div class="asr-toolbar-actions">
+              <button class="button button--ghost" id="asrToolPipelineSettingsButton" type="button"
+                >Настройки</button
+              >
+              <button class="button button--ghost" id="asrToolRefreshHistoryButton" type="button"
+                >Обновить</button
+              >
+              <button class="button button--ghost" id="asrToolStopButton" type="button"
+                >Остановить</button
+              >
+            </div>
+            <label class="field">
+              <span class="field__label">ASR модель</span>
+              <select id="asrToolModelSelect" class="field__control"></select>
+            </label>
+            <label class="field">
+              <span class="field__label">Язык распознавания</span>
+              <select id="asrToolPromptPresetSelect" class="field__control">
+                <option value="auto">Авто</option>
+                <option value="ru">Русский</option>
+                <option value="en">Английский</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Язык результата</span>
+              <select id="asrToolAnalysisLanguageSelect" class="field__control">
+                <option value="auto">Авто</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <input id="asrToolFileInput" type="file" accept="audio/*,video/*" hidden />
+          </div>
+
+          <aside class="asr-next-panel">
+            <div class="asr-next-panel__head">
+              <h4>Анализ</h4>
+              <button
+                class="model-info-button asr-analysis-help-button"
+                id="asrToolAnalysisHelpButton"
+                type="button"
+                aria-label="Подсказка по режиму анализа"
+                data-tooltip="Выберите режим анализа транскрипции."
+                >?</button
+              >
+            </div>
+            <p class="subtle" id="asrToolAnalysisModeDescription" hidden
+              >Выберите режим анализа транскрипции.</p
+            >
+            <label class="field asr-analysis-field">
+              <span class="field__label">Режим анализа</span>
+              <div class="asr-analysis-mode" id="asrToolAnalysisModeControl">
+                <button
+                  class="asr-analysis-mode__button"
+                  id="asrToolAnalysisModeButton"
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  aria-controls="asrToolAnalysisModeMenu"
+                >
+                  <span id="asrToolAnalysisModeLabel">Умное саммари</span>
+                  <span class="asr-analysis-mode__chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div
+                  class="asr-analysis-mode__menu"
+                  id="asrToolAnalysisModeMenu"
+                  role="menu"
+                  hidden
+                ></div>
+              </div>
+            </label>
+            <button
+              class="asr-next-action asr-next-action--primary"
+              id="asrToolRunAnalysisButton"
+              type="button"
+              data-asr-open-tab="summary"
+            >
+              <span class="asr-next-action__icon asr-next-action__icon--success">▶</span>
+              <span
+                ><strong>Запустить анализ</strong><small>Использовать выбранный режим</small></span
+              >
+            </button>
+          </aside>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div
+    class="drop-zone-overlay drop-zone-overlay--tool"
+    id="asrToolDropOverlay"
+    hidden
+    aria-hidden="true"
+  >
+    <div class="drop-zone-overlay__card drop-zone-overlay__card--compact">
+      <p class="drop-zone-overlay__eyebrow">ASR Studio</p>
+      <h3 class="drop-zone-overlay__title" id="asrToolDropOverlayTitle">Отпустите файл сюда</h3>
+      <p class="drop-zone-overlay__meta" id="asrToolDropOverlayMeta"
+        >Здесь можно запустить транскрибацию аудио или видео.</p
+      >
+    </div>
+  </div>
+  <div class="tool-window__resize" data-tool-resize="asr"></div>
+</section>

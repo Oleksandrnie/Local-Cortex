@@ -1,0 +1,94 @@
+.download-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ollama-installer {
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(14, 20, 28, 0.42);
+}
+
+.ollama-installer__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ollama-installer__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ollama-installer__summary::after {
+  content: "+";
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.ollama-installer[open] > .ollama-installer__summary::after {
+  content: "−";
+}
+
+.ollama-installer__summary > span:first-child {
+  display: grid;
+  gap: 6px;
+}
+
+.ollama-installer__title {
+  font-weight: 700;
+}
+
+.ollama-installer__content {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ollama-installer h4,
+.ollama-installer .eyebrow,
+.ollama-installer .field,
+.ollama-installer p {
+  margin: 0;
+}
+
+.ollama-installer__downloads {
+  display: grid;
+  gap: 10px;
+}
+
+.ollama-installer__download {
+  padding: 12px;
+}
+
+body.theme-light .ollama-installer {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.download-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.download-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, #9f7cff, #8f6bff);
+}
+
+.info-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}

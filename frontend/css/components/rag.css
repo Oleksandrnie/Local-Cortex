@@ -1,0 +1,109 @@
+.info-card__label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.info-card code {
+  overflow-wrap: anywhere;
+  color: #d8e8ff;
+}
+
+.rag-generation-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+}
+
+.rag-generation-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rag-generation-card__header strong {
+  color: var(--text);
+  font-size: 14px;
+  text-align: right;
+}
+
+.rag-generation-card[data-state="ready"] {
+  border-color: rgba(87, 201, 140, 0.34);
+}
+
+.rag-generation-card[data-state="ingest_required"],
+.rag-generation-card[data-state="reindex_required"],
+.rag-generation-card[data-state="queued"],
+.rag-generation-card[data-state="running"] {
+  border-color: rgba(242, 203, 144, 0.42);
+}
+
+.rag-generation-card[data-state="configuration_error"],
+.rag-generation-card[data-state="failed"] {
+  border-color: rgba(255, 120, 120, 0.48);
+}
+
+.rag-generation-card progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.rag-generation-card .subtle {
+  margin: 0;
+}
+
+.rag-file-list {
+  display: grid;
+  gap: 8px;
+}
+
+.rag-file-list__section {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.rag-file-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  overflow-wrap: anywhere;
+}
+
+.rag-file-list__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.rag-file-list__delete:hover {
+  color: #ffd3d3;
+  border-color: rgba(255, 120, 120, 0.45);
+  background: rgba(255, 80, 80, 0.08);
+}
+
+.inline-status {
+  min-height: 18px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}

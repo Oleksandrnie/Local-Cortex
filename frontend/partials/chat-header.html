@@ -1,0 +1,190 @@
+<header class="topbar">
+  <div class="topbar__main">
+    <button
+      class="icon-button"
+      id="toggleSidebarButton"
+      type="button"
+      aria-label="Открыть список диалогов"
+      aria-controls="sidebar"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="topbar__titles">
+      <div class="topbar__row">
+        <h2 id="chatTitle">Новый чат</h2>
+        <span class="status-pill" id="healthStatus">Проверка…</span>
+        <div class="thinking-mode-control" id="quickThinkingControl" hidden>
+          <button
+            class="thinking-mode-control__button"
+            id="quickThinkingButton"
+            type="button"
+            aria-label="Режим thinking текущей LLM"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            >Thinking</button
+          >
+          <div class="thinking-mode-menu" id="quickThinkingMenu" role="menu" hidden>
+            <div id="quickThinkingSegments" hidden></div>
+          </div>
+        </div>
+        <div class="quick-model-switch quick-model-switch--inline">
+          <span class="quick-model-switch__label">Модель</span>
+          <div class="quick-model-picker">
+            <button
+              class="quick-model-picker__button"
+              id="quickModelButton"
+              type="button"
+              aria-label="Быстро выбрать модель чата"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <span class="quick-model-picker__text">
+                <span class="quick-model-picker__value" id="quickModelValue">Модель</span>
+                <span class="quick-model-picker__meta" id="quickModelMeta">Выберите модель</span>
+              </span>
+              <span class="quick-model-picker__caret" aria-hidden="true"></span>
+            </button>
+            <div class="quick-model-picker__menu" id="quickModelMenu" role="menu" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar__meta">
+        <p class="subtle" id="contextStatus" hidden></p>
+        <button class="context-clear-button" id="clearContextButton" type="button" hidden
+          >Удалить context</button
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar__actions">
+    <div class="quick-model-mobile" id="quickModelMobileControl">
+      <button
+        class="button button--ghost topbar-icon-button quick-model-mobile__button"
+        id="quickModelMobileButton"
+        type="button"
+        aria-label="Выбрать модель чата"
+        aria-haspopup="menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="topbar-icon-button__icon quick-model-mobile__icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <rect x="8" y="8" width="8" height="8" rx="1.8"></rect>
+          <path d="M9 4v2"></path>
+          <path d="M15 4v2"></path>
+          <path d="M9 18v2"></path>
+          <path d="M15 18v2"></path>
+          <path d="M4 9h2"></path>
+          <path d="M4 15h2"></path>
+          <path d="M18 9h2"></path>
+          <path d="M18 15h2"></path>
+        </svg>
+      </button>
+      <div
+        class="quick-model-picker__menu quick-model-picker__menu--mobile"
+        id="quickModelMobileMenu"
+        role="menu"
+        hidden
+      ></div>
+    </div>
+    <div class="thinking-mode-mobile" id="quickThinkingMobileControl" hidden>
+      <button
+        class="button button--ghost topbar-icon-button thinking-mode-mobile__button"
+        id="quickThinkingMobileButton"
+        type="button"
+        aria-label="Thinking"
+        aria-haspopup="menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="topbar-icon-button__icon thinking-mode-mobile__icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M9 10.25a3 3 0 0 1 3-3"></path>
+          <path d="M12 7.25a3 3 0 0 1 3 3"></path>
+          <path
+            d="M8.5 10.5a2.5 2.5 0 0 0-2.5 2.5c0 1 .58 1.89 1.43 2.31.36.18.57.57.57.98v.71a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-.71c0-.41.21-.8.57-.98A2.58 2.58 0 0 0 18 13a2.5 2.5 0 0 0-2.5-2.5"
+          ></path>
+          <path d="M10 16.5h4"></path>
+        </svg>
+      </button>
+      <div
+        class="thinking-mode-menu thinking-mode-menu--mobile"
+        id="quickThinkingMobileMenu"
+        role="menu"
+        hidden
+      >
+        <div id="quickThinkingMobileSegments" hidden></div>
+      </div>
+    </div>
+    <button
+      class="button button--ghost topbar-icon-button rag-status-button"
+      id="openRagButton"
+      type="button"
+      aria-pressed="false"
+      aria-label="Открыть RAG, выключен"
+      title="RAG выключен для активного профиля"
+    >
+      <svg
+        class="topbar-icon-button__icon rag-status-button__icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M7 4.75h6.35l3.9 3.9v10.6H7z"></path>
+        <path d="M13.25 4.95v4h3.95"></path>
+        <path d="M9.6 11.25h3.35"></path>
+        <path d="M9.6 14.25h3.35"></path>
+        <path d="M9.6 17.25h2.75"></path>
+      </svg>
+      <span class="rag-status-button__dot" aria-hidden="true"></span>
+    </button>
+    <button
+      class="button button--ghost theme-toggle-button"
+      id="themeToggleButton"
+      type="button"
+      aria-pressed="false"
+      aria-label="Включить светлую тему"
+      title="Переключить тему"
+    >
+      <svg
+        class="theme-toggle-button__icon theme-toggle-button__icon--sun"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2.75v2.1M12 19.15v2.1M4.85 4.85l1.48 1.48M17.67 17.67l1.48 1.48M2.75 12h2.1M19.15 12h2.1M4.85 19.15l1.48-1.48M17.67 6.33l1.48-1.48"
+        ></path>
+      </svg>
+      <svg
+        class="theme-toggle-button__icon theme-toggle-button__icon--moon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M20.25 14.5A7.8 7.8 0 0 1 9.5 3.75 8.25 8.25 0 1 0 20.25 14.5Z"></path>
+      </svg>
+    </button>
+    <button
+      class="button button--ghost topbar-icon-button settings-icon-button"
+      id="openSettingsButton"
+      type="button"
+      aria-label="Открыть настройки"
+      title="Открыть настройки"
+    >
+      <svg class="topbar-icon-button__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 5.5h14M5 12h14M5 18.5h14"></path>
+        <circle class="settings-slider-knob" cx="15" cy="5.5" r="2.25"></circle>
+        <circle class="settings-slider-knob" cx="10.5" cy="12" r="2.25"></circle>
+        <circle class="settings-slider-knob" cx="8.5" cy="18.5" r="2.25"></circle>
+      </svg>
+    </button>
+  </div>
+</header>

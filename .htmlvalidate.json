@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "no-dup-attr": "error",
+    "close-attr": "error",
+    "close-order": "error",
+    "doctype-html": "error",
+    "element-name": "error",
+    "no-dup-id": "error",
+    "no-implicit-close": "error",
+    "unrecognized-char-ref": "error"
+  }
+}

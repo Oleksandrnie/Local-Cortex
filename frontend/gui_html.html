@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>localCortex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- include: partials/sidebar.html -->
+
+      <button
+        class="sidebar-toggle-pill"
+        id="sidebarCollapseButton"
+        type="button"
+        aria-expanded="true"
+        aria-label="Свернуть sidebar"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <div class="app-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <main class="chat-shell" id="chatShell">
+        <!-- include: partials/chat-header.html -->
+
+        <!-- include: partials/chat-messages.html -->
+
+        <!-- include: partials/chat-composer.html -->
+
+        <div class="footer-status" id="footerStatus" aria-hidden="true"></div>
+
+        <div class="drop-zone-overlay" id="chatDropOverlay" hidden aria-hidden="true">
+          <div class="drop-zone-overlay__card">
+            <p class="drop-zone-overlay__eyebrow">Drag & Drop</p>
+            <h3 class="drop-zone-overlay__title" id="chatDropOverlayTitle">Отпустите файл сюда</h3>
+            <p class="drop-zone-overlay__meta" id="chatDropOverlayMeta"
+              >Файл будет обработан в зависимости от его типа.</p
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- include: partials/asr-studio.html -->
+
+    <!-- include: partials/tts-studio.html -->
+
+    <!-- include: partials/ocr-dialog.html -->
+
+    <div class="modal-backdrop" id="settingsBackdrop" hidden>
+      <section
+        class="settings-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settingsTitle"
+      >
+        <header class="settings-panel__header">
+          <div>
+            <p class="eyebrow">Параметры</p>
+            <h3 id="settingsTitle">Настройки</h3>
+          </div>
+          <button class="button button--ghost" id="closeSettingsButton" type="button"
+            >Закрыть</button
+          >
+        </header>
+
+        <nav
+          class="settings-tabs"
+          id="settingsTabList"
+          role="tablist"
+          aria-label="Разделы настроек"
+        >
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="profile"
+            >Профиль</button
+          >
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="models"
+            >Чат / LLM</button
+          >
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="vision"
+            >Vision</button
+          >
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="asr">ASR</button>
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="tts">TTS</button>
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="plugins"
+            >Plugins</button
+          >
+          <button class="settings-tab" type="button" role="tab" data-settings-tab="system"
+            >Система</button
+          >
+        </nav>
+
+        <div class="settings-panel__content">
+          <!-- include: partials/settings-profile.html -->
+
+          <!-- include: partials/settings-llm.html -->
+
+          <!-- include: partials/settings-vision.html -->
+
+          <!-- include: partials/settings-asr.html -->
+
+          <!-- include: partials/settings-tts.html -->
+
+          <!-- include: partials/settings-plugins.html -->
+
+          <!-- include: partials/settings-system.html -->
+        </div>
+      </section>
+    </div>
+
+    <!-- include: partials/model-export-dialog.html -->
+
+    <!-- include: partials/rag-dialog.html -->
+
+    <!-- include: partials/quick-menus.html -->
+
+    <!-- include: partials/confirm-dialog.html -->
+
+    <!-- include: partials/vision-rag-dialog.html -->
+
+    <!-- include: partials/reasoning-dialog.html -->
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

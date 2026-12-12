@@ -1,0 +1,60 @@
+<section class="settings-group" data-settings-tab-panel="tts">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">TTS · синтез речи</p>
+      <h4>Озвучка</h4>
+    </div>
+  </div>
+
+  <label class="field">
+    <span class="field__label">TTS движок</span>
+    <select id="ttsProviderSelect" class="field__control">
+      <option value="piper">Piper (local)</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span class="field__label">Голос</span>
+    <select id="ttsVoiceSelect" class="field__control"></select>
+  </label>
+
+  <div class="button-row">
+    <button class="button button--ghost" id="refreshTtsVoicesButton" type="button"
+      >Обновить голоса</button
+    >
+    <button class="button button--ghost" id="refreshTtsLibraryButton" type="button"
+      >Обновить библиотеку</button
+    >
+  </div>
+
+  <p class="inline-status" id="ttsSettingsStatus"
+    >Кнопка <code>Озвучить</code> в меню <code>+</code> использует выбранный локальный голос.</p
+  >
+  <label class="field">
+    <span class="field__label">Поиск по каталогу голосов</span>
+    <input
+      id="ttsVoiceSearchInput"
+      class="field__control"
+      type="text"
+      placeholder="Имя, язык, страна, quality..."
+    />
+  </label>
+  <div class="library-block">
+    <button
+      class="library-toggle"
+      id="ttsLibraryToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="ttsLibraryPanel"
+    >
+      <span class="library-toggle__copy">
+        <span class="library-toggle__title">Каталог голосов Piper</span>
+        <span class="library-toggle__meta" id="ttsLibraryMeta">Свернуто</span>
+      </span>
+      <span class="library-toggle__icon" aria-hidden="true">⌄</span>
+    </button>
+    <div class="library-panel" id="ttsLibraryPanel" hidden>
+      <div class="model-library" id="ttsVoiceLibrary"></div>
+    </div>
+  </div>
+</section>

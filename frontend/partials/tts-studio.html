@@ -1,0 +1,100 @@
+<section class="tool-window" id="ttsToolWindow" hidden>
+  <header class="tool-window__header" data-tool-drag="tts">
+    <div>
+      <p class="eyebrow">TTS</p>
+      <h3>Voice Studio</h3>
+    </div>
+    <div class="tool-window__actions">
+      <button class="tool-window__icon" id="ttsToolMinimizeButton" type="button" title="Свернуть"
+        >_</button
+      >
+      <button
+        class="tool-window__icon"
+        id="ttsToolFullscreenButton"
+        type="button"
+        title="На весь экран"
+        >□</button
+      >
+      <button
+        class="tool-window__icon tool-window__icon--danger"
+        id="ttsToolCloseButton"
+        type="button"
+        title="Закрыть"
+        >✕</button
+      >
+    </div>
+  </header>
+  <div class="tool-window__body">
+    <div class="tool-panel">
+      <div class="tool-toolbar">
+        <label class="field">
+          <span class="field__label">TTS движок</span>
+          <select id="ttsToolProviderSelect" class="field__control">
+            <option value="piper">Piper (local)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Голос</span>
+          <select id="ttsToolVoiceSelect" class="field__control"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Скорость</span>
+          <select id="ttsToolSpeedSelect" class="field__control"></select>
+        </label>
+      </div>
+
+      <p class="inline-status" id="ttsToolStatus">Введите текст или выберите запись из истории.</p>
+      <p class="subtle" id="ttsToolMeta"
+        >Текущий голос синхронизирован с глобальными настройками TTS.</p
+      >
+
+      <textarea
+        id="ttsToolText"
+        class="tool-textarea"
+        placeholder="Текст для локальной озвучки..."
+      ></textarea>
+
+      <div class="button-row">
+        <button class="button button--primary" id="ttsToolGenerateButton" type="button"
+          >Озвучить</button
+        >
+        <button class="button button--ghost" id="ttsToolUseAssistantButton" type="button"
+          >Последний ответ</button
+        >
+        <button class="button button--ghost" id="ttsToolRefreshButton" type="button"
+          >Обновить голоса</button
+        >
+        <button class="button button--ghost" id="ttsToolDownloadButton" type="button"
+          >Скачать</button
+        >
+        <button class="button button--ghost" id="ttsToolDeleteButton" type="button"
+          >Удалить запись</button
+        >
+        <button class="button button--ghost" id="ttsToolClearButton" type="button"
+          >Очистить историю</button
+        >
+      </div>
+
+      <audio id="ttsToolPlayer" class="tool-player" controls preload="none"></audio>
+    </div>
+
+    <aside class="tool-sidebar">
+      <div class="tool-sidebar__head">
+        <div class="tts-history-column__title">
+          <h4>История озвучки</h4>
+          <button
+            class="tts-history-column__toggle"
+            id="ttsHistoryToggleButton"
+            type="button"
+            aria-expanded="true"
+            aria-label="Скрыть историю озвучки"
+            title="Скрыть историю озвучки"
+            >Less</button
+          >
+        </div>
+      </div>
+      <div class="tool-history" id="ttsToolHistoryList"></div>
+    </aside>
+  </div>
+  <div class="tool-window__resize" data-tool-resize="tts"></div>
+</section>

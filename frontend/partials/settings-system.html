@@ -1,0 +1,149 @@
+<section class="settings-group" data-settings-tab-panel="system">
+  <label class="field">
+    <span class="field__label">Тайм-аут ожидания поиска в базе (секунды)</span>
+    <input
+      id="knowledgeSearchWaitSeconds"
+      class="field__control"
+      type="number"
+      min="1"
+      max="86400"
+      step="1"
+      value="30"
+    />
+    <span class="field__hint"
+      >Через этот интервал спросим, продолжать ли ожидание. Поиск продолжается до результата или
+      вашей отмены. Сохраняется автоматически в этом браузере; применяется к следующему
+      поиску.</span
+    >
+  </label>
+</section>
+
+<section class="settings-group model-transfer" data-settings-tab-panel="system">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">Перенос</p>
+      <h4>Экспорт и импорт моделей</h4>
+    </div>
+  </div>
+  <p class="subtle"
+    >Создайте один файл <code>.localcortex-models</code> и перенесите его на другой компьютер любым
+    способом.</p
+  >
+  <p class="subtle"
+    >Bundle переносит веса и provider-данные, но не платформенные runtime и исполняемые файлы. На
+    новом устройстве Ollama, whisper.cpp/faster-whisper и Piper подготавливаются локально.</p
+  >
+  <div class="button-row">
+    <button class="button button--primary" id="exportModelsButton" type="button"
+      >Экспорт моделей</button
+    >
+    <button class="button button--ghost" id="importModelsButton" type="button"
+      >Импорт моделей</button
+    >
+    <input id="importModelsInput" type="file" accept=".localcortex-models" hidden />
+    <button class="button button--ghost" id="cancelModelTransferButton" type="button" hidden
+      >Отменить</button
+    >
+  </div>
+  <p class="inline-status" id="modelTransferStatus" aria-live="polite"></p>
+  <div class="model-transfer__uploads">
+    <div>
+      <p class="field__label">Временные архивы импорта</p>
+      <p class="subtle" id="modelTransferUploadsSummary" aria-live="polite">Проверяю хранилище…</p>
+    </div>
+    <button class="button button--ghost" id="cleanupModelTransferUploadsButton" type="button"
+      >Очистить архивы</button
+    >
+  </div>
+  <p class="subtle"
+    >После импорта архив удаляется автоматически. Эта очистка удаляет только оставшиеся временные
+    файлы <code>.localcortex-models</code>, а не установленные модели.</p
+  >
+</section>
+
+<section class="settings-group" data-settings-tab-panel="system">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">Хранилище</p>
+      <h4>Пути моделей</h4>
+    </div>
+  </div>
+
+  <label class="field">
+    <span class="field__label">Базовая папка моделей</span>
+    <input id="modelsDirInput" class="field__control" type="text" placeholder="models" />
+  </label>
+
+  <div class="button-row">
+    <button class="button button--ghost" id="applyModelsDirButton" type="button"
+      >Сохранить путь</button
+    >
+    <button class="button button--ghost" id="moveModelsDirButton" type="button"
+      >Перенести данные</button
+    >
+  </div>
+</section>
+
+<section class="settings-group" data-settings-tab-panel="system">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">Загрузки</p>
+      <h4>Активные операции с моделями</h4>
+    </div>
+  </div>
+
+  <div class="download-list" id="downloadList">
+    <p class="subtle">Активных загрузок нет.</p>
+  </div>
+</section>
+
+<section class="settings-group settings-group--maintenance" data-settings-tab-panel="system">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">Сервис</p>
+      <h4>Обслуживание</h4>
+    </div>
+  </div>
+
+  <div class="maintenance-stack">
+    <div class="maintenance-panel">
+      <div class="maintenance-panel__copy">
+        <span class="maintenance-panel__label">База данных</span>
+        <strong>Очистка данных</strong>
+        <p
+          >Удаляет осиротевшие записи после удалённых чатов. Полная очистка сбрасывает профили,
+          чаты, транскрипты и RAG-индекс.</p
+        >
+      </div>
+      <div class="button-row maintenance-panel__actions">
+        <button class="button button--ghost" id="cleanupDatabaseButton" type="button"
+          >Очистить мусор</button
+        >
+        <button class="button button--danger" id="resetDatabaseButton" type="button"
+          >Полная очистка</button
+        >
+      </div>
+      <p class="inline-status" id="databaseStatus"></p>
+    </div>
+
+    <div class="maintenance-panel maintenance-panel--runtime">
+      <div class="maintenance-panel__copy">
+        <span class="maintenance-panel__label">Приложение</span>
+        <strong>Backend localCortex</strong>
+        <p
+          >Перезапуск применяет свежий backend-код без поиска процесса в терминале. Остановка
+          выключит API; для нового старта понадобится launcher или ручной запуск.</p
+        >
+      </div>
+      <div class="button-row maintenance-panel__actions">
+        <button class="button button--ghost" id="restartBackendButton" type="button"
+          >Перезапустить backend</button
+        >
+        <button class="button button--danger" id="shutdownButton" type="button"
+          >Остановить приложение</button
+        >
+      </div>
+      <p class="inline-status" id="appRuntimeStatus"></p>
+    </div>
+  </div>
+</section>

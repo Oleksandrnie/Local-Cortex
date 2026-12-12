@@ -1,0 +1,36 @@
+<div
+  class="rag-quick-menu"
+  id="ragQuickMenu"
+  hidden
+  role="menu"
+  aria-label="Быстрое управление RAG"
+>
+  <div class="rag-quick-menu__header">RAG</div>
+  <label class="rag-quick-menu__item">
+    <input id="ragQuickEnabledToggle" type="checkbox" />
+    <span>Подмешивать RAG-контекст</span>
+  </label>
+  <div class="knowledge-search-menu-row">
+    <label class="rag-quick-menu__item knowledge-search-menu-toggle">
+      <input id="knowledgeSearchToggle" type="checkbox" />
+      <span>Поиск по базе</span>
+    </label>
+    <button
+      class="knowledge-search-info"
+      type="button"
+      aria-label="Как работает поиск по базе"
+      aria-describedby="knowledgeSearchHelp"
+      ><span class="knowledge-search-info__mark" aria-hidden="true">?</span></button
+    >
+    <span class="knowledge-search-help" id="knowledgeSearchHelp" role="tooltip"
+      >Локальная выбранная модель составляет план поиска. Ищем по словам и семантически, если
+      embeddings настроены. В ответе — дословные цитаты из найденных источников с ID.</span
+    >
+  </div>
+</div>
+<span
+  class="knowledge-search-status"
+  id="knowledgeSearchStatus"
+  role="status"
+  aria-live="polite"
+></span>

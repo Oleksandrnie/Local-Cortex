@@ -1,0 +1,123 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  width: 100%;
+  min-height: var(--viewport-height);
+  height: var(--viewport-height);
+  overflow: hidden;
+  transition: grid-template-columns 0.22s ease;
+}
+
+.app-shell--sidebar-closed {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: var(--viewport-height);
+  height: var(--viewport-height);
+  padding: 20px 18px 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(15, 19, 24, 0.94), rgba(15, 19, 24, 0.78)),
+    radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.08), transparent 34%);
+  border-right: 0;
+  box-shadow:
+    24px 0 54px rgba(0, 0, 0, 0.18),
+    1px 0 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(22px);
+  transition:
+    transform 0.22s ease,
+    opacity 0.18s ease,
+    padding 0.22s ease;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -28px;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(90deg, rgba(15, 19, 24, 0.26), transparent);
+  pointer-events: none;
+}
+
+.app-shell--sidebar-closed .sidebar {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sidebar-toggle-pill {
+  position: fixed;
+  z-index: 74;
+  top: 50%;
+  left: 304px;
+  width: 32px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(139, 92, 246, 0.72);
+  border-radius: 999px;
+  background: rgba(17, 22, 29, 0.94);
+  color: #efe8ff;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.24);
+  transform: translateY(-50%);
+  transition:
+    left 0.22s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.sidebar-toggle-pill span {
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.sidebar-toggle-pill:hover {
+  background: rgba(25, 31, 38, 0.98);
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.36);
+  transform: translateY(-50%) scale(1.03);
+}
+
+.sidebar-toggle-pill:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+.app-shell--sidebar-closed .sidebar-toggle-pill {
+  left: 10px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--text-soft);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar h1,
+.topbar h2,
+.empty-state h3,
+.settings-panel h3,
+.settings-panel h4 {
+  margin: 0;
+  font-weight: 650;
+}

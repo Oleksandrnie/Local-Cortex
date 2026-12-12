@@ -1,0 +1,80 @@
+<section class="settings-group settings-group--plugins" data-settings-tab-panel="plugins">
+  <div class="settings-group__header">
+    <div>
+      <p class="eyebrow">Plugins</p>
+      <h4>Локальные плагины</h4>
+    </div>
+    <button class="button button--ghost" id="refreshPluginsButton" type="button">Обновить</button>
+  </div>
+
+  <div class="plugins-summary" id="pluginsSummary">
+    <span class="subtle">Registry не загружен.</span>
+  </div>
+
+  <div class="plugins-list" id="pluginsList"></div>
+  <p class="inline-status" id="pluginsStatus"></p>
+  <section class="mcp-settings" aria-labelledby="mcpSettingsTitle">
+    <div class="settings-group__header"
+      ><div><p class="eyebrow">MCP</p><h4 id="mcpSettingsTitle">MCP-серверы</h4></div>
+      <button class="button button--ghost" id="mcpLoadButton" type="button"
+        >Загрузить MCP-серверы</button
+      ></div
+    >
+    <p class="subtle"
+      >Проверка показывает доступность сервера и его метаданные. Чтобы разрешить поиск и чтение
+      почты, явно выдайте доступ выбранному профилю. Поддержка инструментов моделью пока
+      неизвестна.</p
+    >
+    <form id="mcpServerForm" class="mcp-server-form">
+      <label class="field"
+        ><span class="field__label">Название сервера</span
+        ><input id="mcpNameInput" class="field__control" required maxlength="80" autocomplete="off"
+      /></label>
+      <label class="field"
+        ><span class="field__label">HTTP URL</span
+        ><input
+          id="mcpUrlInput"
+          class="field__control"
+          type="url"
+          required
+          maxlength="512"
+          placeholder="http://127.0.0.1:3000/mcp"
+          autocomplete="url"
+      /></label>
+      <button class="button" id="mcpSaveButton" type="submit">Добавить MCP</button>
+      <button class="button button--ghost" id="mcpCancelButton" type="button" hidden>Отмена</button>
+    </form>
+    <div id="mcpServersList" class="plugins-list" aria-live="polite"></div>
+    <section class="mcp-actions" aria-labelledby="mcpActionsTitle">
+      <h5 id="mcpActionsTitle">Ожидающие подтверждения</h5>
+      <p class="subtle"
+        >Здесь показываются действия только для выбранного профиля и текущей переписки.</p
+      >
+      <div id="mcpActionsList" class="plugins-list" aria-live="polite" tabindex="-1"></div>
+    </section>
+    <p id="mcpStatus" class="inline-status" role="status" aria-live="polite"
+      >Нажмите «Загрузить MCP-серверы», чтобы открыть список.</p
+    >
+    <dialog
+      id="mcpActionDialog"
+      class="mcp-technical-dialog mcp-action-dialog"
+      aria-labelledby="mcpActionDialogTitle"
+    >
+      <div id="mcpActionDialogContent"></div>
+      <p class="mcp-action-warning"
+        >Проверьте получателей, тему, полный текст, идентификаторы и папки. Подтверждение может
+        отправить, изменить или удалить данные.</p
+      >
+      <p id="mcpActionStatus" class="inline-status" role="status" aria-live="polite"></p>
+      <div class="mcp-action-dialog__buttons">
+        <button class="button" id="mcpActionConfirm" type="button">Подтвердить действие</button>
+        <button class="button button--danger" id="mcpActionCancel" type="button"
+          >Отменить действие</button
+        >
+        <button class="button button--ghost" id="mcpActionClose" type="button"
+          >Закрыть без решения</button
+        >
+      </div>
+    </dialog>
+  </section>
+</section>

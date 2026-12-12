@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  --bg: #101418;
+  --bg-elevated: #171c22;
+  --bg-soft: #1d242c;
+  --bg-accent: #253041;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f4f7fb;
+  --text-muted: #9da8b5;
+  --text-soft: #7f8894;
+  --accent-primary: #7c5cff;
+  --accent-hover: #8f6bff;
+  --accent-glow: rgba(124, 92, 255, 0.35);
+  --accent: var(--accent-primary);
+  --accent-strong: var(--accent-hover);
+  --accent-purple: var(--accent-primary);
+  --accent-purple-strong: #9f7cff;
+  --user-bubble: rgba(124, 92, 255, 0.18);
+  --assistant-bubble: #1a2027;
+  --system-bubble: #202831;
+  --tool-window-bg: #101419;
+  --tool-window-header-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0)
+  );
+  --danger: #d76767;
+  --success: #4caf83;
+  --warning: #d3a458;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --viewport-height: 100dvh;
+  --mobile-shell-gutter: 18px;
+  --mobile-topbar-gap: 12px;
+  --mobile-topbar-pad-x: 18px;
+  --mobile-topbar-pad-y: 10px;
+  --mobile-touch-target: 44px;
+  --mobile-composer-gutter: 16px;
+  --mobile-composer-bottom: 14px;
+  --mobile-panel-radius: 24px;
+  --z-base: 1;
+  --z-topbar: 20;
+  --z-dropdown: 55;
+  --z-sidebar: 70;
+  --z-tool-window: 80;
+  --z-menu: 112;
+  --z-modal: 120;
+  --z-toast: 140;
+  --z-tooltip: 200;
+}
+
+body.theme-light {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-soft: rgba(255, 255, 255, 0.68);
+  --bg-accent: rgba(241, 243, 249, 0.8);
+  --border: rgba(0, 0, 0, 0.05);
+  --border-strong: rgba(31, 41, 55, 0.1);
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --text-soft: #8a93a3;
+  --accent-primary: #7c5cff;
+  --accent-hover: #8f6bff;
+  --accent-glow: rgba(124, 92, 255, 0.24);
+  --accent-purple-strong: #8f6bff;
+  --user-bubble: rgba(124, 92, 255, 0.08);
+  --assistant-bubble: rgba(255, 255, 255, 0.76);
+  --system-bubble: rgba(255, 255, 255, 0.7);
+  --tool-window-bg: #fbfcff;
+  --tool-window-header-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.58)
+  );
+  --danger: #d94f63;
+  --success: #16a34a;
+  --warning: #b7791f;
+  --shadow: 0 24px 68px rgba(31, 41, 55, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(124, 92, 255, 0.06), transparent 40%),
+    radial-gradient(circle at 70% 10%, rgba(255, 255, 255, 0.025), transparent 28%), var(--bg);
+  color: var(--text);
+  font-family: "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: var(--viewport-height);
+}
+
+body.mobile-scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button,
+  [role="button"],
+  input,
+  textarea,
+  .app-select__button {
+    touch-action: manipulation;
+  }
+}
+
+@supports not (height: 100dvh) {
+  :root {
+    --viewport-height: 100svh;
+  }
+}
+
+body.theme-light {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(124, 92, 255, 0.13), transparent 34%),
+    radial-gradient(circle at 84% 18%, rgba(124, 92, 255, 0.08), transparent 36%),
+    radial-gradient(circle at 68% 88%, rgba(124, 92, 255, 0.07), transparent 38%),
+    linear-gradient(180deg, #fbfcff 0%, #f6f7fb 42%, #f1f3f9 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+textarea,
+input,
+select {
+  color: var(--text);
+}

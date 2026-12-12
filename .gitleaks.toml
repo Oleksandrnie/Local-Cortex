@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# Reviewed detect-secrets metadata: exact hashes, exact field, exact file.
+# Other fields, files and hash values remain subject to all default rules.
+[[allowlists]]
+description = "Reviewed detect-secrets hash metadata"
+condition = "AND"
+paths = ['^\.secrets\.baseline$']
+regexTarget = "line"
+regexes = ['^\s*"hashed_secret": "(158b484ae1f6f64f89da22397d25fbdafad02252|428c66f9c0635d3ac8ee553cf279715faeae0653|4ba8dbe46c87489cd73e0307b2af94fd268d4601|75d4c471507a69bbac429a10baa42a77c8f02ae6|8704887dbd92038782db113f0b3001b40f497108|a9b958db886c9f5a34f9ba965b36996b176e9e5e|bd75c21a6163bfa3c49dd6ec605c39c2428c7d5e|e42241e56420419f364f68217e1b513150101443)",?\s*$']
