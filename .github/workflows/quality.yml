@@ -28,6 +28,18 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
+      - name: Check project knowledge map
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE_SHA: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE_SHA:-$PUSH_BASE_SHA}"
+          if [ -n "$base" ] && git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            python scripts/check_memory_map.py --base "$base"
+          else
+            python scripts/check_memory_map.py
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:

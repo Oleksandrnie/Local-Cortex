@@ -1,5 +1,12 @@
 # Repository safety and contribution rules
 
+## Project knowledge
+
+Start with `docs/memory/README.md` and select the task route; read linked material
+as needed. When a change affects a route or an existing contract, update the map
+and canonical documentation with the change, then run `python3 scripts/check_memory_map.py`.
+Check `docs/memory/react-migration.md` for UI migration work.
+
 ## Personal data and test exports
 
 Before every commit, inspect all staged paths and review added text hunks. Before every push or pull request, repeat the review over the complete proposed branch range against its target branch (normally `origin/dev`). Run:

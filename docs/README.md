@@ -4,6 +4,7 @@
 
 | Задача | Основной документ |
 | --- | --- |
+| Найти код, зависимости и проверки для задачи | [Карта проектных знаний](memory/README.md) |
 | Установить и запустить localCortex | [Корневой README](../README.md) |
 | Проверить dependency inventory и setup/bootstrap contract | [DEPENDENCIES.md](DEPENDENCIES.md) |
 | Понять систему целиком | [ARCHITECTURE.md](ARCHITECTURE.md) |

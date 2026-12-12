@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "runtime",
+      "task": "Запуск приложения, сервер, сеть и UI",
+      "entrypoints": [
+        "run_localcortex.py",
+        "backend/server.py",
+        "backend/api/ui.py"
+      ],
+      "dependencies": [
+        "backend/core/config.py"
+      ],
+      "docs": [
+        "docs/ARCHITECTURE.md",
+        "docs/subsystems/networking.md"
+      ],
+      "tests": [
+        "tests/setup/test_launcher_ollama_start.py",
+        "tests/backend/test_ui_document.py"
+      ]
+    },
+    {
+      "id": "chat",
+      "task": "Чат, генерация, поток, история и маршрутизация моделей",
+      "entrypoints": [
+        "backend/apps/chat/routes.py"
+      ],
+      "dependencies": [
+        "backend/apps/chat/service.py",
+        "backend/apps/chat/services/model_router.py",
+        "backend/apps/chat/tasks.py",
+        "backend/storage/db.py"
+      ],
+      "docs": [
+        "docs/subsystems/backend.md",
+        "docs/subsystems/providers.md"
+      ],
+      "tests": [
+        "tests/backend/test_model_router.py",
+        "tests/backend/test_chat_memory_boundary.py",
+        "tests/backend/test_chat_continuation.py"
+      ]
+    },
+    {
+      "id": "rag",
+      "task": "Поиск знаний, источники, индексация и retrieval",
+      "entrypoints": [
+        "backend/apps/rag/routes.py",
+        "backend/apps/chat/routes.py"
+      ],
+      "dependencies": [
+        "backend/apps/rag/retrieval.py",
+        "backend/apps/rag/service.py",
+        "backend/apps/rag/embeddings.py",
+        "backend/apps/chat/services/knowledge_search.py"
+      ],
+      "docs": [
+        "docs/subsystems/rag.md",
+        "docs/subsystems/telegram_export_search_spec.md"
+      ],
+      "tests": [
+        "tests/backend/test_knowledge_search.py",
+        "tests/backend/test_rag_embeddings.py",
+        "tests/backend/test_chat_rag.py"
+      ]
+    },
+    {
+      "id": "ui",
+      "task": "Интерфейс, React, legacy fallback и миграция",
+      "entrypoints": [
+        "backend/api/ui.py",
+        "backend/server.py"
+      ],
+      "dependencies": [
+        "frontend/js/app.js"
+      ],
+      "docs": [
+        "docs/subsystems/ui.md",
+        "docs/memory/react-migration.md"
+      ],
+      "tests": [
+        "tests/backend/test_ui_document.py",
+        "tests/frontend/markdown_rendering.test.mjs"
+      ]
+    },
+    {
+      "id": "asr",
+      "task": "Распознавание речи, модели и обработка транскрипта",
+      "entrypoints": [
+        "backend/apps/asr/routes.py",
+        "backend/apps/asr/pipeline_routes.py"
+      ],
+      "dependencies": [
+        "backend/apps/asr/models_routes.py"
+      ],
+      "docs": [
+        "docs/subsystems/providers.md"
+      ],
+      "tests": [
+        "tests/backend/test_asr_transcription.py",
+        "tests/backend/test_asr_tasks.py",
+        "tests/backend/test_pipeline_memory.py"
+      ]
+    },
+    {
+      "id": "tts_ocr",
+      "task": "Генерация речи и распознавание текста на изображениях",
+      "entrypoints": [
+        "backend/apps/tts/router.py",
+        "backend/apps/ocr/routes.py"
+      ],
+      "dependencies": [
+        "backend/apps/tts/audio_postprocess.py"
+      ],
+      "docs": [
+        "docs/subsystems/providers.md"
+      ],
+      "tests": [
+        "tests/backend/test_tts_routes.py",
+        "tests/backend/test_ocr_service.py"
+      ]
+    },
+    {
+      "id": "profiles",
+      "task": "Профили и настройки",
+      "entrypoints": [
+        "backend/apps/profiles/routes.py",
+        "backend/apps/profiles/criteria_routes.py"
+      ],
+      "dependencies": [
+        "backend/storage/db.py"
+      ],
+      "docs": [
+        "docs/subsystems/backend.md"
+      ],
+      "tests": [
+        "tests/security/test_context_isolation.py",
+        "tests/backend/test_chat_memory_boundary.py"
+      ]
+    },
+    {
+      "id": "plugins_mcp",
+      "task": "Плагины и MCP подключения приложения",
+      "entrypoints": [
+        "backend/apps/plugins/routes.py",
+        "backend/apps/mcp_client/routes.py"
+      ],
+      "dependencies": [
+        "backend/apps/chat/services/tool_orchestrator.py"
+      ],
+      "docs": [
+        "docs/subsystems/plugins.md",
+        "docs/subsystems/mcp.md"
+      ],
+      "tests": [
+        "tests/backend/test_plugin_registry.py",
+        "tests/backend/test_mcp_client.py",
+        "tests/backend/test_mcp_write_e2e.py"
+      ]
+    },
+    {
+      "id": "models",
+      "task": "Модели и импорт или экспорт моделей",
+      "entrypoints": [
+        "backend/apps/models/routes.py",
+        "backend/apps/model_transfer/router.py"
+      ],
+      "dependencies": [
+        "backend/apps/models/download_routes.py",
+        "backend/apps/model_transfer/inventory.py"
+      ],
+      "docs": [
+        "docs/subsystems/providers.md"
+      ],
+      "tests": [
+        "tests/backend/test_model_transfer_import.py",
+        "tests/backend/test_model_transfer_export.py"
+      ]
+    },
+    {
+      "id": "repo_safety",
+      "task": "Безопасность репозитория и публикация",
+      "entrypoints": [
+        "scripts/setup_repo_safety.py",
+        "scripts/check_commit_data.py"
+      ],
+      "dependencies": [
+        "scripts/scoped_push_gate.py"
+      ],
+      "docs": [
+        "docs/repo-safety.md"
+      ],
+      "tests": [
+        "tests/security/test_repo_safety_hooks.py",
+        "tests/security/test_commit_data_gate.py"
+      ]
+    }
+  ]
+}
