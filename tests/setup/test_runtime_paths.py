@@ -75,6 +75,7 @@ class RuntimePathsTests(unittest.TestCase):
             "app/data/profile-7/sentinel.txt": b"synthetic legacy profile",
             "app/db/localcortex.db": b"synthetic legacy database sentinel",
             "tmp_logs/sentinel.log": b"synthetic legacy log",
+            "logs/sentinel.log": b"synthetic old root log",
         }
         for relative, content in legacy.items():
             path = self.project / relative
@@ -84,7 +85,7 @@ class RuntimePathsTests(unittest.TestCase):
         expected = {
             "project": self.project,
             "data": self.project / "data",
-            "logs": self.project / "logs",
+            "logs": self.project / ".temporary/logs",
             "db": self.project / "data/db/localcortex.db",
             "rag": self.project / "data/rag_sources",
             "models": self.project / "models",
@@ -94,7 +95,8 @@ class RuntimePathsTests(unittest.TestCase):
             self.assertEqual((self.project / relative).read_bytes(), content)
         self.assertFalse((self.project / "data/profile-7/sentinel.txt").exists())
         self.assertFalse((self.project / "data/db/localcortex.db").exists())
-        self.assertFalse((self.project / "logs/sentinel.log").exists())
+        self.assertFalse((self.project / ".temporary/logs/sentinel.log").exists())
+        self.assertTrue((self.project / ".temporary/logs").is_dir())
 
     def test_relative_environment_overrides_resolve_from_project_not_cwd(self):
         result = self.load_paths(

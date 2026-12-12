@@ -17,12 +17,38 @@ Live workload не является частью обычного докумен
 Из корня проекта:
 
 ```bash
+export PYTHONPYCACHEPREFIX="$PWD/.temporary/pycache"
 git diff --check
 venv/bin/python -m compileall -q backend tests
 npm ci
 npm run check
 node --test tests/frontend/*.test.mjs
 ```
+
+## Артефакты сборки и проверок
+
+`.temporary/` — игнорируемый каталог воспроизводимых артефактов:
+
+| Подкаталог | Назначение |
+| --- | --- |
+| `packaging/` | setuptools `localcortex.egg-info`: имя, версия, зависимости и список файлов пакета |
+| `build/` | промежуточные файлы setuptools, включая `bdist.*` |
+| `dist/` | явно собираемые wheel/sdist |
+| `ruff/` | кэш Ruff из `pyproject.toml` |
+| `pycache/` | bytecode проверок при заданном `PYTHONPYCACHEPREFIX`; в CI задан автоматически |
+
+Минимальный `setup.py` задаёт пути команд setuptools; project metadata и dependencies остаются в `pyproject.toml`. Установка через `pip install .` использует эти пути автоматически. Для отдельного wheel используйте `venv/bin/python -m pip wheel . --no-deps --wheel-dir .temporary/dist`: frontend сборки может переопределять каталог готового архива, поэтому для него путь указывается явно.
+
+Для остальных локальных Python-команд задайте `PYTHONPYCACHEPREFIX` в текущей shell, как показано выше. В PowerShell: `$env:PYTHONPYCACHEPREFIX = "$PWD/.temporary/pycache"`. Без этой переменной Python использует обычные соседние `__pycache__/`. Проверки frontend не включают дисковый кэш; `node_modules/` хранит установленные инструменты и остаётся на штатном пути.
+
+Очистка работает только с пятью перечисленными подкаталогами. Сначала остановите сборки и проверки, затем просмотрите список и примените его:
+
+```bash
+venv/bin/python -B scripts/clean_artifacts.py
+venv/bin/python -B scripts/clean_artifacts.py --apply
+```
+
+По умолчанию команда только показывает пути. Символические ссылки вместо `.temporary/` или очищаемых подкаталогов отклоняются. Остальные файлы `.temporary/`, существующий `temporary/` с локальными отчётами, runtime-хранилища `data/`, `models/`, `logs/`, окружения и `node_modules/` не входят в очистку. Старые `build/`, `*.egg-info/`, `.ruff_cache/` и соседние `__pycache__/` автоматически не переносятся и не удаляются. Рабочие бинарники сборки whisper.cpp остаются под `models/whisper_cpp/`: они нужны при запуске ASR.
 
 ## Универсальные источники и ответы
 

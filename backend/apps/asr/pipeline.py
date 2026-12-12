@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from backend.services.token_usage import attributed
+
 import json
 import logging
 import re
@@ -1255,6 +1257,7 @@ def _resolve_settings(profile_id: int, model_name: str | None = None) -> dict[st
     return settings
 
 
+@attributed("asr_pipeline")
 def run_transcript_pipeline(
     *,
     transcript_id: int,
@@ -2469,6 +2472,7 @@ def update_speakers(run_id: int, overrides: dict[str, Any] | None) -> dict[str, 
     return updated or run
 
 
+@attributed("asr_summary")
 def regenerate_summary(run_id: int, *, save_memory: bool = True) -> dict[str, Any]:
     reset_pipeline_stop_request()
     run = db.get_pipeline_run(run_id)

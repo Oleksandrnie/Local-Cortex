@@ -2090,6 +2090,7 @@ _MAINTENANCE_TABLES = (
 )
 
 _RESET_TABLES = (
+    "token_usage_events",
     "profiles",
     "chat_sessions",
     "chat_messages",
@@ -2184,6 +2185,7 @@ def cleanup_database_garbage(*, vacuum: bool = True) -> dict[str, Any]:
 def reset_database(*, vacuum: bool = True) -> dict[str, Any]:
     with closing(_connect()) as conn:
         before = _table_counts(conn, _RESET_TABLES)
+        conn.execute("DELETE FROM token_usage_events")
         conn.execute("DELETE FROM profiles")
         conn.commit()
 

@@ -199,6 +199,7 @@ const els = {
   confirmCancelButton: document.getElementById("confirmCancelButton"),
   confirmDismissButton: document.getElementById("confirmDismissButton"),
   confirmApproveButton: document.getElementById("confirmApproveButton"),
+  confirmSecondaryButton: document.getElementById("confirmSecondaryButton"),
   visionRagBackdrop: document.getElementById("visionRagBackdrop"),
   visionRagCloseButton: document.getElementById("visionRagCloseButton"),
   visionRagCancelButton: document.getElementById("visionRagCancelButton"),

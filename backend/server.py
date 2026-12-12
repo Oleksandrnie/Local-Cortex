@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.core import config
 from backend.storage import db
-from backend.api import meta, storage, ui
+from backend.api import analytics, meta, storage, ui
 from backend.apps.models import routes as models
 from backend.apps.profiles import routes as profiles, criteria_routes as criteria
 from backend.apps.asr import models_routes as asr_models
@@ -46,6 +46,7 @@ app.add_middleware(
 )
 
 app.include_router(meta.router)
+app.include_router(analytics.router)
 app.include_router(models.router)
 app.include_router(asr_models.router)
 app.include_router(profiles.router)

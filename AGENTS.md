@@ -25,7 +25,7 @@ Do not create or switch to a separate branch for every task. Create or switch br
 
 ## Model routing
 
-- UI layout and visual implementation: GPT-6 Luna, High.
+- UI layout and visual implementation: GPT-6.1 Terra, Medium.
 - Complex backend work: GPT-6.1 Sol, High.
 - General implementation and bounded follow-up fixes: GPT-6.1 Sol, Medium.
 - Audits explicitly requested by the user: GPT-6 Astra or GPT-6.1 Sol, High. After a High audit provides findings or recommendations, bounded fixes may use GPT-6.1 Sol, Medium.
@@ -34,7 +34,7 @@ Apply these routes to execution only. A direct user choice for a task takes prec
 
 ## Parallel work and agents
 
-- For a request with multiple independent workstreams, delegate them to separate agents and run them in parallel when the runtime supports it. Prefer clear boundaries such as backend, frontend, tests, or disjoint file groups.
+- For a request with multiple independent workstreams, delegate them to separate agents and run them in parallel when the runtime supports it. For mixed UI and backend tasks, delegate each independent workstream to a separate agent using its applicable model route. Prefer clear boundaries such as backend, frontend, tests, or disjoint file groups.
 - Before parallel edits, assign ownership so agents do not modify the same files. If workstreams are tightly coupled or share files, keep implementation under one coordinating agent and delegate only independent research or review.
 - The coordinating agent integrates the results, resolves conflicts, checks the combined diff, and runs the relevant validation before reporting completion.
 - Do not create agents for small, bounded tasks where coordination would cost more than the parallel work saves. Respect the model routes above and any explicit user choice.

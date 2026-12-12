@@ -25,6 +25,6 @@ def resolve_path(raw: str | None, fallback: Path) -> Path:
 UI_DIR = PROJECT_ROOT / "frontend"
 PROMPTS_DIR = PROJECT_ROOT / "backend" / "prompts"
 DATA_DIR = resolve_path(os.getenv("LOCALCORTEX_DATA_DIR"), PROJECT_ROOT / "data")
-LOG_DIR = resolve_path(os.getenv("LOCALCORTEX_LOG_DIR"), PROJECT_ROOT / "logs")
+LOG_DIR = resolve_path(os.getenv("LOCALCORTEX_LOG_DIR"), PROJECT_ROOT / ".temporary" / "logs")
 DB_PATH = resolve_path(os.getenv("LOCALCORTEX_DB_PATH"), DATA_DIR / "db" / "localcortex.db")
 RAG_SOURCE_DIR = resolve_path(os.getenv("LOCALCORTEX_RAG_SOURCE_DIR"), DATA_DIR / "rag_sources")

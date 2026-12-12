@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from backend.services import token_usage
+
 import json
 import re
 from datetime import date
@@ -93,6 +95,8 @@ def _planner_completion(model: str, query: str) -> str:
     if len(raw) > MAX_PLANNER_BYTES:
         raise ValueError("planner_response_too_large")
     parsed = json.loads(raw)
+    if isinstance(parsed, dict):
+        token_usage.record(parsed, model, context_limit=4096, tool="knowledge_planner")
     if not isinstance(parsed, dict) or not isinstance(parsed.get("message"), dict):
         raise ValueError("planner_response_shape")
     content = parsed["message"].get("content")
@@ -266,6 +270,7 @@ def _merge(
     return [candidates[key] for key in selected], list(candidates.values())
 
 
+@token_usage.attributed("knowledge_search")
 def search(
     profile_id: int,
     query: str,
